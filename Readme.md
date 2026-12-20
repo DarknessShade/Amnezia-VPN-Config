@@ -1,5 +1,9 @@
 # 🛠️ AmneziaWG Config Generator
 
+<p align="center">
+  <img src="./amnezia-banner.svg" alt="Amnezia VPN Config Generator" width="100%">
+</p>
+
 ابزاری ساده و تحت وب برای تولید و شخصی‌سازی کانفیگ‌های AmneziaWG با استفاده از آی‌پی‌های تمیز کلودفلر.
 
 🔗 **[ورود به برنامه (Live Demo)](https://darknessshade.github.io/Amnezia-VPN-Config/)**
