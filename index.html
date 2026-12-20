@@ -2358,7 +2358,16 @@
     }
 
     function toggleAmnezia31() {
-      getById('amnezia31-inputs')?.classList.toggle('hidden', !getById('enableAmnezia31')?.checked);
+      const is31 = !!getById('enableAmnezia31')?.checked;
+      getById('amnezia31-inputs')?.classList.toggle('hidden', !is31);
+      // Amnezia 3.1 builds on 3, so turning 3.1 on also turns 3 on
+      if (is31) {
+        const a3 = getById('enableAmnezia3');
+        if (a3 && !a3.checked) {
+          a3.checked = true;
+          toggleAmnezia3();
+        }
+      }
     }
 
     function applyAmneziaSet(n) {
