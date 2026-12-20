@@ -1299,7 +1299,7 @@
                           <span class="radio-fakeradio"></span>
                           <div class="option-info">
                               <span class="option-label" data-i18n="light_option">سبک</span>
-                              <span class="option-sublabel">jc=3, jmin=1, jmax=3</span>
+                              <span class="option-sublabel">jc=4, jmin=8, jmax=30</span>
                           </div>
                         </div>
                       </label>
@@ -1310,7 +1310,7 @@
                           <span class="radio-fakeradio"></span>
                           <div class="option-info">
                               <span class="option-label" data-i18n="heavy_option">سنگین</span>
-                              <span class="option-sublabel">jc=5, jmin=10, jmax=40</span>
+                              <span class="option-sublabel">jc=10, jmin=20, jmax=120</span>
                           </div>
                         </div>
                       </label>
@@ -1340,15 +1340,15 @@
                       <div class="custom-inputs-row">
                           <div class="input-group">
                               <label class="input-label">jc</label>
-                              <input id="jc1" class="modern-input" type="number" min="0" max="128" placeholder="3">
+                              <input id="jc1" class="modern-input" type="number" min="0" max="128" placeholder="4">
                           </div>
                           <div class="input-group">
                               <label class="input-label">jmin</label>
-                              <input id="jmin1" class="modern-input" type="number" min="0" max="1279" placeholder="1">
+                              <input id="jmin1" class="modern-input" type="number" min="0" max="1279" placeholder="8">
                           </div>
                           <div class="input-group">
                               <label class="input-label">jmax</label>
-                              <input id="jmax1" class="modern-input" type="number" min="0" max="1280" placeholder="3">
+                              <input id="jmax1" class="modern-input" type="number" min="0" max="1280" placeholder="30">
                           </div>
                       </div>
                       <button type="button" class="randombtn modern-secondary-btn awg-random-btn" id="randomJunkBtn">
@@ -1594,6 +1594,7 @@
         fetch_warp: "ساخت کانفیگ AmneziaWG",
         config_copied: "کانفیگ کپی شد!",
         nothing_to_copy: "چیزی برای کپی کردن وجود ندارد.",
+        copy_failed: "کپی انجام نشد. متن را دستی انتخاب و کپی کنید.",
         select_ip_placeholder: "-- انتخاب آی‌پی تمیز کلودفلر --",
         loading_ips: "در حال دریافت ای پی ها...",
         ips_not_found: "آی‌پی تمیز دریافت نشد (می‌توانید دستی وارد کنید)",
@@ -1647,6 +1648,7 @@
         fetch_warp: "Generate AmneziaWG Config",
         config_copied: "Configuration copied!",
         nothing_to_copy: "Nothing to copy!",
+        copy_failed: "Copy failed. Please select and copy the text manually.",
         select_ip_placeholder: "-- Select Clean Cloudflare IP --",
         loading_ips: "Fetching clean IPs...",
         ips_not_found: "Could not load IPs (you can enter one manually)",
@@ -2048,7 +2050,7 @@
           wg.peers[0].endpoint = DEFAULT_FALLBACK_ENDPOINT;
         }
 
-        const proxy = convertToProxy(wg, 'WARP_AmneziaWG');
+        const proxy = convertToProxy(wg);
         const customMtu = parseInt(getById('custom_mtu').value, 10);
         proxy.mtu = (!Number.isNaN(customMtu) && customMtu >= 576 && customMtu <= 1500) ? customMtu : 1280;
 
@@ -2088,6 +2090,8 @@
         getAllBySelector('.endpoint-item').forEach(el => el.classList.remove('selected'));
       } else if (importedEndpoint && !getById('custom_endpoint').value.trim()) {
         getById('custom_endpoint').value = importedEndpoint;
+      } else if (!importedEndpoint && !getById('changeEndpoint').checked) {
+        getById('custom_endpoint').value = '';
       }
       if (wg.interface.mtu) {
         getById('custom_mtu').value = parseInt(wg.interface.mtu, 10) || '';
@@ -2163,12 +2167,12 @@
       const selectedOption = getBySelector('input[name="junk"]:checked')?.id;
       
       const configs = {
-        junk1: { jc: 3, jmin: 1, jmax: 3 },
-        junk2: { jc: 5, jmin: 10, jmax: 40 },
+        junk1: { jc: 4, jmin: 8, jmax: 30 },
+        junk2: { jc: 10, jmin: 20, jmax: 120 },
         junk3: {
-          jc: parseNumInput('jc1', 3),
-          jmin: parseNumInput('jmin1', 1),
-          jmax: parseNumInput('jmax1', 3)
+          jc: parseNumInput('jc1', 4),
+          jmin: parseNumInput('jmin1', 8),
+          jmax: parseNumInput('jmax1', 30)
         }
       };
 
@@ -2279,7 +2283,7 @@
       return config;
     }
 
-    function convertToProxy(wgConfig, fileName) {
+    function convertToProxy(wgConfig) {
       const { interface: interfaceData, peers } = wgConfig;
       const peerData = peers[0];
       
@@ -2291,12 +2295,7 @@
       const dnsList = interfaceData.dns ? interfaceData.dns.split(',').map(d => d.trim()).filter(Boolean) : [];
       
       const options = generateAmneziaDefaults();
-      for (const key of AMNEZIA15_KEYS) {
-        if (interfaceData.amneziaOptions[key] || peerData.amneziaOptions[key]) {
-          options[key] = interfaceData.amneziaOptions[key] || peerData.amneziaOptions[key];
-        }
-      }
-      for (const key of AMNEZIA_KEYS) {
+      for (const key of SERVER_KEYS) {
         if (interfaceData.amneziaOptions[key] !== undefined || peerData.amneziaOptions[key] !== undefined) {
           options[key] = interfaceData.amneziaOptions[key] ?? peerData.amneziaOptions[key];
         }
@@ -2305,9 +2304,6 @@
       const persistentKeepalive = options.awg3Keepalive || peerData.persistentkeepalive || '';
 
       return {
-        name: peerData.name || fileName,
-        originalName: peerData.name || fileName,
-        type: "wireguard",
         server,
         port,
         ip: interfaceData.address || '',
@@ -2316,9 +2312,7 @@
         preshared_key: peerData.presharedKey,
         persistent_keepalive: persistentKeepalive,
         allowed_ips: peerData.allowedips.split(',').map(ip => ip.trim()).filter(Boolean),
-        udp: true,
         mtu: 1280,
-        remote_dns_resolve: true,
         dns: dnsList,
         'amnezia-options': options
       };
@@ -2434,11 +2428,13 @@
         ta.style.opacity = '0';
         document.body.appendChild(ta);
         ta.select();
-        document.execCommand('copy');
+        const ok = document.execCommand('copy');
         document.body.removeChild(ta);
+        if (!ok) throw new Error('copy failed');
         showNotification(LANG_PACKS[currentLang]['config_copied'], 'success');
       } catch (err) {
         console.error('Failed to copy text: ', err);
+        showNotification(LANG_PACKS[currentLang]['copy_failed'], 'error');
       }
     }
 
@@ -2497,6 +2493,10 @@
         getById('custom_endpoint').value = st.ep;
         getById('custom_mtu').value = st.mtu;
         getAllBySelector('.endpoint-item').forEach(el => el.classList.toggle('selected', el.dataset.ip === st.ep));
+      } else if (tab === 'conv') {
+        getById('custom_endpoint').value = '';
+        getById('custom_mtu').value = '';
+        getAllBySelector('.endpoint-item').forEach(el => el.classList.remove('selected'));
       }
       updateEndpointMode();
       renderAccountInfo(st.info || null);
@@ -2832,6 +2832,7 @@
       getAllBySelector("[data-i18n]").forEach(element => {
         const key = element.getAttribute("data-i18n");
         if (dict[key]) element.textContent = dict[key];
+        element.dir = lang === 'fa' ? 'rtl' : 'ltr';
       });
 
       getAllBySelector("[data-i18n-placeholder]").forEach(element => {
@@ -2882,9 +2883,9 @@
       syncCpsChips();
       
       getById('randomJunkBtn').onclick = function() {
-        const jc = getRandomInt(1, 128);
-        const jmin = getRandomInt(1, 1279);
-        const jmax = getRandomInt(jmin + 1, 1280);
+        const jc = getRandomInt(4, 12);
+        const jmin = getRandomInt(8, 50);
+        const jmax = getRandomInt(jmin + 20, 150);
         getById('jc1').value = jc;
         getById('jmin1').value = jmin;
         getById('jmax1').value = jmax;
@@ -2947,6 +2948,7 @@
       });
 
       getById('clearInputBtn').onclick = () => {
+        clearTimeout(importTimer);
         getById('inputConfig').value = '';
         baseConfigText = '';
         baseIsImported = false;
