@@ -1186,6 +1186,11 @@
             background-image: linear-gradient(90deg, #ea580c 0%, #d97706 100%);
             filter: drop-shadow(0 1px 4px rgba(234, 88, 12, 0.15));
         }
+    
+        .modern-input.input-invalid { border-color: #ff5c6c !important; }
+        .field-hint { display: block; font-size: 0.68rem; color: var(--text-muted); margin: 0.1rem 0 0.6rem; line-height: 1.6; }
+        .field-warn { display: block; font-size: 0.68rem; color: #ff7b88; margin: 0.15rem 0 0.5rem; line-height: 1.5; }
+        .field-warn:empty { display: none; }
     </style>
 </head>
 <body class="lang-fa dark">
@@ -1353,7 +1358,7 @@
                       <div class="settings-group-title amnezia15-group-title" data-i18n="amnezia_params">پارامترهای آمینزیا نسخه 1.5</div>
                       <small class="amnezia15-doc" style="display: block; margin-bottom: 0.5rem; color: var(--text-muted); font-size: 0.7rem;">
                           <span data-i18n="amnezia15_note_prefix">برای جزییات بیشتر مستندات آمینزیا را </span>
-                          <a target="_blank" href="https://docs.amnezia.org/documentation/instructions/new-amneziawg-selfhosted/" style="color: var(--accent-pub);">مطالعه کنید</a>.
+                          <a target="_blank" href="https://docs.amnezia.org/documentation/amnezia-wg/" style="color: var(--accent-pub);">مطالعه کنید</a>.
                       </small>
                       <div class="set-selector-row" style="display: flex; gap: 0.4rem; margin-bottom: 0.6rem; flex-wrap: wrap;">
                           <button type="button" class="randombtn modern-secondary-btn amnezia-set-btn" data-set="1" style="flex: 1; min-width: 60px;">Set 1</button>
@@ -1381,6 +1386,7 @@
                           <label class="input-label" style="width: 40px;">I5 =</label>
                           <input id="i5_1" class="modern-input" placeholder="مقدار I5">
                       </div>
+                      <small id="cps-warn" class="field-warn"></small>
                   </div>
 
                   <label class="modern-checkbox" id="amnezia3-toggle-label">
@@ -1391,6 +1397,7 @@
                       </div>
                   </label>
                   <div id="amnezia3-inputs" class="custom-inputs hidden">
+                      <small class="field-hint" data-i18n="awg3_hint">فقط با کلاینت‌های پشتیبان AmneziaWG 3.x کار می‌کنه؛ کلاینت قدیمی کل کانفیگ رو رد می‌کنه. مقدار هر فیلد تکی (مثل 30) یا بازه (مثل 27-97) هست.</small>
                       <div class="custom-inputs-row">
                           <div class="input-group">
                               <label class="input-label">ContentPaddingAddition</label>
@@ -1419,6 +1426,7 @@
                               <input id="awg3_rt" class="modern-input" placeholder="6-9">
                           </div>
                       </div>
+                      <small id="awg3-warn" class="field-warn"></small>
                       <button type="button" class="randombtn modern-secondary-btn" id="randomAwg3Btn" style="width: 100%;">
                           <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg><span data-i18n="generate_random">تولید مقادیر تصادفی</span>
                       </button>
@@ -1432,6 +1440,7 @@
                       </div>
                   </label>
                   <div id="amnezia31-inputs" class="custom-inputs hidden">
+                      <small class="field-hint" data-i18n="awg31_hint">Random trailers ممکنه با سرور WireGuard معمولی (مثل WARP) سازگار نباشه؛ اگه وصل نشد اول اونو خاموش کن.</small>
                       <label class="modern-checkbox">
                           <div class="checkbox">
                               <input type="checkbox" id="awg31_trailers" class="hidden" checked/>
@@ -1447,6 +1456,10 @@
                           </div>
                       </label>
                   </div>
+
+                  <button type="button" class="randombtn modern-secondary-btn" id="resetAwgBtn" style="width: 100%; margin-top: 0.75rem;">
+                      <span data-i18n="reset_awg">بازنشانی تنظیمات آمینزیا</span>
+                  </button>
               </div>
           </div>
 
@@ -1548,7 +1561,9 @@
 
   <script>
     // Constants
-    const AMNEZIA_KEYS = ['jc', 'jmin', 'jmax', 's1', 's2', 'h1', 'h2', 'h3', 'h4'];
+    const AMNEZIA_KEYS = ['jc', 'jmin', 'jmax', 's1', 's2', 's3', 's4', 'h1', 'h2', 'h3', 'h4', 'headerprotectionkey'];
+    // Server-matching params: kept from an imported config instead of being overwritten by the UI
+    const SERVER_KEYS = ['s1', 's2', 's3', 's4', 'h1', 'h2', 'h3', 'h4', 'headerprotectionkey'];
     const AMNEZIA15_KEYS = ['i1', 'i2', 'i3', 'i4', 'i5'];
     const AMNEZIA15_SETS = {
       1: {
@@ -1603,7 +1618,12 @@
         nav_generate: "ساخت کانفیگ",
         nav_convert: "کانورتور",
         convert_btn: "تبدیل کانفیگ",
-        change_endpoint: "تغییر Endpoint کانفیگ"
+        change_endpoint: "تغییر Endpoint کانفیگ",
+        awg3_hint: "فقط با کلاینت‌های پشتیبان AmneziaWG 3.x کار می‌کنه؛ کلاینت قدیمی کل کانفیگ رو رد می‌کنه. مقدار هر فیلد تکی (مثل 30) یا بازه (مثل 27-97) هست.",
+        awg31_hint: "Random trailers ممکنه با سرور WireGuard معمولی (مثل WARP) سازگار نباشه؛ اگه وصل نشد اول اونو خاموش کن.",
+        reset_awg: "بازنشانی تنظیمات آمینزیا",
+        cps_invalid: "فرمت نامعتبر در:",
+        range_invalid: "بازه نامعتبر (عدد یا a-b، حداکثر 65535):"
       },
       en: {
         section_configuration: "Generate & Output",
@@ -1635,7 +1655,12 @@
         nav_generate: "Generate",
         nav_convert: "Converter",
         convert_btn: "Convert Config",
-        change_endpoint: "Change config endpoint"
+        change_endpoint: "Change config endpoint",
+        awg3_hint: "Works only with clients that support AmneziaWG 3.x; older clients reject the whole config. Each field is a single value (e.g. 30) or a range (e.g. 27-97).",
+        awg31_hint: "Random trailers may be incompatible with a standard WireGuard server (e.g. WARP); if it won't connect, turn it off first.",
+        reset_awg: "Reset Amnezia settings",
+        cps_invalid: "Invalid format in:",
+        range_invalid: "Invalid range (number or a-b, max 65535):"
       }
     };
 
@@ -1647,6 +1672,8 @@
     let baseIsImported = false;
     let importTimer;
     let liveTimer;
+    let awgSaveTimer;
+    let currentAwgSet = 1;
     let baseAccountInfo = null;
     let importedEndpoint = '';
     let currentTab = 'gen';
@@ -1914,8 +1941,13 @@
         const wg = parseWGConfig(baseConfigText);
         if (!wg.peers.length) throw new Error('No peer');
 
-        wg.interface.amneziaOptions = {};
-        wg.peers.forEach(p => { p.amneziaOptions = {}; });
+        const keepServer = (o) => {
+          const kept = {};
+          SERVER_KEYS.forEach(k => { if (o && o[k]) kept[k] = o[k]; });
+          return kept;
+        };
+        wg.interface.amneziaOptions = keepServer(wg.interface.amneziaOptions);
+        wg.peers.forEach(p => { p.amneziaOptions = keepServer(p.amneziaOptions); });
         if (!wg.peers[0].allowedips) wg.peers[0].allowedips = '0.0.0.0/0, ::/0';
 
         const ep = getById('custom_endpoint').value.trim();
@@ -2037,10 +2069,10 @@
       };
 
       const config = configs[selectedOption] || configs.junk3;
-      
-      if (config.jmax <= config.jmin) {
-        config.jmax = config.jmin + 1;
-      }
+
+      config.jc = Math.min(Math.max(config.jc, 1), 128);
+      config.jmin = Math.min(Math.max(config.jmin, 1), 1279);
+      config.jmax = Math.min(Math.max(config.jmax, config.jmin + 1), 1280);
 
       const result = {
         ...config,
@@ -2062,14 +2094,14 @@
       }
 
       if (getById('enableAmnezia3')?.checked) {
-        const v = (id, def) => (getById(id)?.value || '').trim() || def;
+        const r = (id, def) => normRange(getById(id)?.value, def).value;
         result.awg3 = {
-          ContentPaddingAddition: v('awg3_cpa', '27-97'),
-          MaxHandshakeAttempts: v('awg3_mha', '18-26'),
-          KeepaliveTimeout: v('awg3_kt', '9-16'),
-          RejectAfterTime: v('awg3_rat', '171-196'),
-          RekeyAfterTime: v('awg3_rkat', '116-131'),
-          RekeyTimeout: v('awg3_rt', '6-9')
+          ContentPaddingAddition: r('awg3_cpa', '27-97'),
+          MaxHandshakeAttempts: r('awg3_mha', '18-26'),
+          KeepaliveTimeout: r('awg3_kt', '9-16'),
+          RejectAfterTime: r('awg3_rat', '171-196'),
+          RekeyAfterTime: r('awg3_rkat', '116-131'),
+          RekeyTimeout: r('awg3_rt', '6-9')
         };
       }
 
@@ -2177,7 +2209,7 @@
       const options = proxy['amnezia-options'] || {};
       
       const configLines = [
-        `# Generated AmneziaWG Config`,
+        awgHeaderComment(options),
         `[Interface]`,
         `PrivateKey = ${proxy.private_key}`,
         `Address = ${proxy.ip}`
@@ -2195,10 +2227,12 @@
         `Jmax = ${options.jmax || 3}`,
         `S1 = ${options.s1 || 0}`,
         `S2 = ${options.s2 || 0}`,
+        ...((options.s3 || options.s4) ? [`S3 = ${options.s3 || 0}`, `S4 = ${options.s4 || 0}`] : []),
         `H1 = ${options.h1 || 1}`,
         `H2 = ${options.h2 || 2}`,
         `H3 = ${options.h3 || 3}`,
-        `H4 = ${options.h4 || 4}`
+        `H4 = ${options.h4 || 4}`,
+        ...(options.headerprotectionkey ? [`HeaderProtectionKey = ${options.headerprotectionkey}`] : [])
       );
 
       if (options.i1) configLines.push(`I1 = ${options.i1}`);
@@ -2334,6 +2368,7 @@
       }
       
       translatePage(lang);
+      refreshAwgValidation();
       fetchEndpointIPs();
     }
 
@@ -2354,7 +2389,16 @@
     }
 
     function toggleAmnezia3() {
-      getById('amnezia3-inputs')?.classList.toggle('hidden', !getById('enableAmnezia3')?.checked);
+      const on = !!getById('enableAmnezia3')?.checked;
+      getById('amnezia3-inputs')?.classList.toggle('hidden', !on);
+      // 3.1 builds on 3.0, so turning 3.0 off also turns 3.1 off
+      if (!on) {
+        const a31 = getById('enableAmnezia31');
+        if (a31 && a31.checked) {
+          a31.checked = false;
+          toggleAmnezia31();
+        }
+      }
     }
 
     function toggleAmnezia31() {
@@ -2373,6 +2417,7 @@
     function applyAmneziaSet(n) {
       const set = AMNEZIA15_SETS[n];
       if (!set) return;
+      currentAwgSet = parseInt(n, 10);
       AMNEZIA15_KEYS.forEach((key, idx) => {
         const el = getById(`i${idx + 1}_1`);
         if (el) el.value = set[key] || '';
@@ -2394,6 +2439,137 @@
       getById('awg3_rat').value = range(160, 200);
       getById('awg3_rkat').value = range(110, 135);
       getById('awg3_rt').value = range(5, 10);
+    }
+
+
+    // ===== Validation helpers =====
+    function normRange(raw, def) {
+      const s = (raw || '').trim();
+      if (!s) return { value: def, ok: true };
+      const m = s.match(/^(\d{1,5})(?:\s*-\s*(\d{1,5}))?$/);
+      if (!m) return { value: def, ok: false };
+      const a = parseInt(m[1], 10);
+      const b = m[2] !== undefined ? parseInt(m[2], 10) : a;
+      if (a > 65535 || b > 65535 || a > b) return { value: def, ok: false };
+      return { value: a === b ? `${a}` : `${a}-${b}`, ok: true };
+    }
+
+    // CPS syntax: <b 0xHEX> <r N> <rc N> <rd N> <t>  (N <= 1000, one <t> per packet)
+    function validateCPS(str) {
+      const s = (str || '').trim();
+      if (!s) return true;
+      const tag = /<(?:b\s+0x([0-9a-fA-F]+)|(r|rc|rd)\s+(\d+)|t)>/y;
+      let i = 0, tCount = 0;
+      while (i < s.length) {
+        tag.lastIndex = i;
+        const m = tag.exec(s);
+        if (!m) return false;
+        if (m[1] !== undefined) {
+          if (m[1].length % 2) return false;
+        } else if (m[2]) {
+          const n = parseInt(m[3], 10);
+          if (n < 1 || n > 1000) return false;
+        } else if (++tCount > 1) {
+          return false;
+        }
+        i = tag.lastIndex;
+      }
+      return true;
+    }
+
+    function refreshAwgValidation() {
+      const dict = LANG_PACKS[currentLang] || {};
+      const badCps = [];
+      ['i1_1', 'i2_1', 'i3_1', 'i4_1', 'i5_1'].forEach((id, idx) => {
+        const el = getById(id);
+        if (!el) return;
+        const ok = validateCPS(el.value);
+        el.classList.toggle('input-invalid', !ok);
+        if (!ok) badCps.push('I' + (idx + 1));
+      });
+      const cw = getById('cps-warn');
+      if (cw) cw.textContent = badCps.length ? `${dict.cps_invalid} ${badCps.join(', ')}` : '';
+
+      const badRange = [];
+      [['awg3_cpa', 'ContentPaddingAddition'], ['awg3_mha', 'MaxHandshakeAttempts'], ['awg3_kt', 'KeepaliveTimeout'],
+       ['awg3_rat', 'RejectAfterTime'], ['awg3_rkat', 'RekeyAfterTime'], ['awg3_rt', 'RekeyTimeout']].forEach(([id, name]) => {
+        const el = getById(id);
+        if (!el) return;
+        const ok = normRange(el.value, '0').ok;
+        el.classList.toggle('input-invalid', !ok);
+        if (!ok) badRange.push(name);
+      });
+      const rw = getById('awg3-warn');
+      if (rw) rw.textContent = badRange.length ? `${dict.range_invalid} ${badRange.join(', ')}` : '';
+    }
+
+    function awgHeaderComment(options) {
+      let ver = '';
+      if (options.awg31) ver = '3.1';
+      else if (options.awg3) ver = '3.0';
+      else if (options.i1) ver = '1.5';
+      return '# Generated AmneziaWG Config' + (ver ? ` (needs an AmneziaWG client supporting v${ver}+)` : '');
+    }
+
+    // ===== Persistence =====
+    const AWG_STORE_KEY = 'awgSettings';
+    const AWG_FIELD_IDS = ['jc1', 'jmin1', 'jmax1', 'i1_1', 'i2_1', 'i3_1', 'i4_1', 'i5_1',
+      'awg3_cpa', 'awg3_mha', 'awg3_kt', 'awg3_rat', 'awg3_rkat', 'awg3_rt'];
+    const AWG_CHECK_IDS = ['enableAmnezia15', 'enableAmnezia3', 'enableAmnezia31', 'awg31_trailers', 'awg31_cookies'];
+
+    function highlightAwgSet(n) {
+      getAllBySelector('.amnezia-set-btn').forEach(btn => {
+        btn.style.outline = btn.dataset.set === String(n) ? '2px solid var(--accent-pub)' : 'none';
+      });
+    }
+
+    function saveAwgSettings() {
+      try {
+        const s = { fields: {}, checks: {}, set: currentAwgSet,
+                    junk: getBySelector('input[name="junk"]:checked')?.id || 'junk1' };
+        AWG_FIELD_IDS.forEach(id => { const el = getById(id); if (el) s.fields[id] = el.value; });
+        AWG_CHECK_IDS.forEach(id => { const el = getById(id); if (el) s.checks[id] = !!el.checked; });
+        localStorage.setItem(AWG_STORE_KEY, JSON.stringify(s));
+      } catch (e) {}
+    }
+
+    function loadAwgSettings() {
+      try {
+        const raw = localStorage.getItem(AWG_STORE_KEY);
+        if (!raw) return false;
+        const s = JSON.parse(raw);
+        Object.entries(s.fields || {}).forEach(([id, v]) => { const el = getById(id); if (el) el.value = v; });
+        Object.entries(s.checks || {}).forEach(([id, v]) => { const el = getById(id); if (el) el.checked = !!v; });
+        const radio = getById(s.junk);
+        if (radio) radio.checked = true;
+        getById('standard-junk-inputs')?.classList.toggle('hidden', s.junk !== 'junk3');
+        getById('amnezia3-inputs')?.classList.toggle('hidden', !getById('enableAmnezia3')?.checked);
+        getById('amnezia31-inputs')?.classList.toggle('hidden', !getById('enableAmnezia31')?.checked);
+        currentAwgSet = s.set || 1;
+        highlightAwgSet(currentAwgSet);
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function resetAwgSettings() {
+      try { localStorage.removeItem(AWG_STORE_KEY); } catch (e) {}
+      const j1 = getById('junk1');
+      if (j1) j1.checked = true;
+      getById('standard-junk-inputs')?.classList.add('hidden');
+      ['jc1', 'jmin1', 'jmax1', 'awg3_cpa', 'awg3_mha', 'awg3_kt', 'awg3_rat', 'awg3_rkat', 'awg3_rt'].forEach(id => {
+        const el = getById(id);
+        if (el) el.value = '';
+      });
+      const defaults = { enableAmnezia15: true, enableAmnezia3: false, enableAmnezia31: false, awg31_trailers: true, awg31_cookies: true };
+      Object.entries(defaults).forEach(([id, v]) => { const el = getById(id); if (el) el.checked = v; });
+      getById('amnezia3-inputs')?.classList.add('hidden');
+      getById('amnezia31-inputs')?.classList.add('hidden');
+      applyAmneziaSet(1);
+      toggleAmnezia15();
+      refreshAwgValidation();
+      if (baseConfigText) renderConfig();
     }
 
     function translatePage(lang) {
@@ -2436,7 +2612,9 @@
         btn.addEventListener('click', () => applyAmneziaSet(btn.dataset.set));
       });
       applyAmneziaSet(1);
+      loadAwgSettings();
       toggleAmnezia15();
+      refreshAwgValidation();
       
       getById('randomJunkBtn').onclick = function() {
         const jc = getRandomInt(1, 128);
@@ -2456,6 +2634,12 @@
       ['input', 'change', 'click'].forEach(ev => settingsPanel.addEventListener(ev, scheduleLive));
 
       getById('changeEndpoint').addEventListener('change', updateEndpointMode);
+
+      ['input', 'change', 'click'].forEach(ev => settingsPanel.addEventListener(ev, () => {
+        clearTimeout(awgSaveTimer);
+        awgSaveTimer = setTimeout(() => { saveAwgSettings(); refreshAwgValidation(); }, 150);
+      }));
+      getById('resetAwgBtn').onclick = resetAwgSettings;
 
       getAllBySelector('.pill-tab').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
 
