@@ -17,7 +17,6 @@
             box-sizing: border-box;
         }
 
-        /* Theme variables */
         body.light {
             --bg: #eef2f7;
             --bg-card: rgba(255, 255, 255, 0.85);
@@ -64,39 +63,40 @@
             --toggle-thumb: #ffffff;
             --toggle-icon: #64748b;
             --input-bg: rgba(255, 255, 255, 0.9);
+            --danger: #dc2626;
         }
 
         body.dark {
-            --bg: #060d1f;
-            --bg-card: rgba(15, 23, 42, 0.72);
-            --border: rgba(148, 163, 184, 0.1);
-            --border-accent-pub: rgba(34, 211, 238, 0.25);
-            --border-accent-priv: rgba(59, 130, 246, 0.25);
-            --glow-pub: rgba(34, 211, 238, 0.1);
-            --glow-priv: rgba(59, 130, 246, 0.1);
+            --bg: #000000;
+            --bg-card: rgba(4, 9, 20, 0.92);
+            --border: rgba(56, 110, 200, 0.16);
+            --border-accent-pub: rgba(34, 211, 238, 0.28);
+            --border-accent-priv: rgba(59, 110, 220, 0.34);
+            --glow-pub: rgba(34, 211, 238, 0.10);
+            --glow-priv: rgba(59, 110, 220, 0.12);
             --accent-pub: #22d3ee;
-            --accent-priv: #3b82f6;
+            --accent-priv: #5b9cff;
             --accent-pub-dim: rgba(34, 211, 238, 0.6);
-            --accent-priv-dim: rgba(59, 130, 246, 0.6);
+            --accent-priv-dim: rgba(91, 156, 255, 0.55);
             --dot-pub: #22d3ee;
             --dot-priv: #3b82f6;
             --text-primary: #f1f5f9;
-            --text-muted: rgba(148, 163, 184, 0.45);
+            --text-muted: rgba(148, 170, 205, 0.55);
             --text-key: #cbd5e1;
-            --btn-bg: rgba(148, 163, 184, 0.08);
-            --btn-bg-hover: rgba(148, 163, 184, 0.15);
-            --btn-border: rgba(148, 163, 184, 0.18);
-            --btn-text: #94a3b8;
+            --btn-bg: rgba(30, 58, 138, 0.14);
+            --btn-bg-hover: rgba(30, 58, 138, 0.28);
+            --btn-border: rgba(56, 110, 200, 0.25);
+            --btn-text: #9db4d8;
             --btn-text-hover: #e2e8f0;
             --btn-ok-bg: rgba(34, 197, 94, 0.14);
             --btn-ok-border: rgba(34, 197, 94, 0.35);
             --btn-ok-text: #22c55e;
-            --gen-bg: linear-gradient(135deg, rgba(34, 211, 238, 0.12), rgba(37, 99, 235, 0.12));
-            --gen-bg-hover: linear-gradient(135deg, rgba(34, 211, 238, 0.22), rgba(37, 99, 235, 0.2));
-            --gen-border: rgba(34, 211, 238, 0.3);
-            --gen-border-hover: rgba(34, 211, 238, 0.5);
+            --gen-bg: linear-gradient(135deg, rgba(34, 211, 238, 0.14), rgba(30, 58, 138, 0.28));
+            --gen-bg-hover: linear-gradient(135deg, rgba(34, 211, 238, 0.24), rgba(30, 58, 138, 0.4));
+            --gen-border: rgba(34, 211, 238, 0.4);
+            --gen-border-hover: rgba(34, 211, 238, 0.65);
             --gen-text: #22d3ee;
-            --gen-glow: rgba(34, 211, 238, 0.15);
+            --gen-glow: rgba(34, 211, 238, 0.2);
             --status-bg: rgba(15, 23, 42, 0.5);
             --status-border: rgba(148, 163, 184, 0.1);
             --status-text: rgba(148, 163, 184, 0.45);
@@ -104,17 +104,17 @@
             --shield-color: #22d3ee;
             --shield-bg: linear-gradient(135deg, rgba(34, 211, 238, 0.1), rgba(37, 99, 235, 0.1));
             --shield-border: rgba(34, 211, 238, 0.2);
-            --orb1: rgba(34, 211, 238, 0.07);
-            --orb2: rgba(59, 130, 246, 0.055);
-            --orb3: rgba(30, 64, 175, 0.045);
-            --grid: rgba(34, 211, 238, 0.028);
-            --toggle-track: #1e293b;
-            --toggle-thumb: #0f172a;
+            --orb1: rgba(34, 211, 238, 0.05);
+            --orb2: rgba(30, 64, 175, 0.10);
+            --orb3: rgba(30, 58, 138, 0.08);
+            --grid: rgba(34, 211, 238, 0.02);
+            --toggle-track: #0b1730;
+            --toggle-thumb: #22d3ee;
             --toggle-icon: #64748b;
-            --input-bg: rgba(15, 23, 42, 0.4);
+            --input-bg: rgba(2, 6, 16, 0.9);
+            --danger: #f87171;
         }
 
-        /* Base */
         body {
             background-color: var(--bg);
             color: var(--text-primary);
@@ -231,7 +231,6 @@
         body.lang-fa small { display: block; }
         body.lang-en small { display: block; }
 
-        /* Layout */
         .container-wrapper {
             position: relative;
             z-index: 1;
@@ -429,7 +428,6 @@
             gap: 6px;
         }
 
-        /* Buttons */
         button, .convert-btn {
             width: 100%;
             padding: 0.85rem 1rem;
@@ -515,11 +513,13 @@
             font-size: 0.8rem;
             padding: 0.5rem 0.75rem;
             border-radius: 6px;
+            gap: 0.4rem;
         }
 
         .modern-secondary-btn:hover {
             background: var(--btn-bg-hover);
             color: var(--btn-text-hover);
+            border-color: var(--border-accent-pub);
         }
 
         .button-container {
@@ -557,7 +557,6 @@
             box-shadow: 0 0 10px var(--glow-pub);
         }
 
-        /* Radios & toggles */
         .junk-options-row {
             display: flex;
             gap: 0.4rem;
@@ -646,6 +645,7 @@
             cursor: pointer;
             transition: background 0.15s ease, border-color 0.15s ease;
             margin-bottom: 0.875rem;
+            flex: 1;
         }
 
         .modern-checkbox:hover {
@@ -693,7 +693,6 @@
             background: #fff;
         }
 
-        /* Inputs */
         .custom-inputs {
             margin-top: 0.75rem;
             padding: 1rem;
@@ -724,7 +723,6 @@
             text-align: left;
             text-transform: uppercase;
         }
-        
 
         .modern-input {
             padding: 0.55rem;
@@ -749,7 +747,6 @@
             box-shadow: 0 0 10px var(--glow-priv);
         }
 
-        /* Endpoint list */
         .endpoint-list-box {
             max-height: 160px;
             overflow-y: auto;
@@ -798,7 +795,24 @@
 
         .endpoint-item.selected .endpoint-tick { opacity: 1; }
 
-        /* Output & import */
+        .endpoint-error-box {
+            padding: 0.85rem;
+            text-align: center;
+            color: var(--danger);
+            font-size: 0.8rem;
+            font-weight: bold;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .endpoint-retry-btn {
+            width: auto;
+            padding: 0.35rem 0.85rem;
+            font-size: 0.75rem;
+        }
+
         .textarea1 {
             width: 100%;
             height: 80px;
@@ -830,7 +844,6 @@
         .input-actions { display: flex; gap: 0.5rem; }
         .input-actions button { flex: 1; }
 
-        /* Account info */
         .api-info-panel {
             padding: 0.75rem 1rem;
             background: var(--input-bg);
@@ -857,7 +870,6 @@
             word-break: break-all;
         }
 
-        /* Footer */
         .footer-container {
             display: flex;
             flex-direction: column;
@@ -907,19 +919,8 @@
             margin-bottom: 0.1rem;
         }
 
-        .social-icon {
-            width: 22px;
-            height: 22px;
-            transition: filter 0.3s;
-        }
-        body.dark .social-icon {
-            filter: invert(1) brightness(2.5);
-        }
-        body.light .social-icon {
-            filter: none;
-        }
+        .social-svg { width: 20px; height: 20px; display: block; }
 
-        /* Download modal */
         .cyber-download-trigger {
             position: fixed;
             bottom: 1.5rem;
@@ -1005,10 +1006,12 @@
             justify-content: center;
             width: 24px;
             height: 24px;
+            padding: 0;
             transition: color 0.2s;
         }
         .modal-close-btn:hover {
             color: var(--text-primary);
+            background: none;
         }
         
         .modal-body {
@@ -1054,6 +1057,7 @@
         }
 
         .hidden, .hidden-input, .radio { display: none; }
+        .endpoint-locked { opacity: 0.4; pointer-events: none; }
 
         @media (max-width: 768px) {
             .wrapper { padding: 3.5rem 1rem 1.5rem; }
@@ -1066,53 +1070,13 @@
             .main-title-secondary { font-size: 0.75rem; letter-spacing: 3px; }
         }
 
-        /* OLED theme */
-        body.dark {
-            --bg: #000000;
-            --bg-card: rgba(4, 9, 20, 0.92);
-            --border: rgba(56, 110, 200, 0.16);
-            --border-accent-pub: rgba(34, 211, 238, 0.28);
-            --border-accent-priv: rgba(59, 110, 220, 0.34);
-            --glow-pub: rgba(34, 211, 238, 0.10);
-            --glow-priv: rgba(59, 110, 220, 0.12);
-            --accent-pub: #22d3ee;
-            --accent-priv: #5b9cff;
-            --accent-pub-dim: rgba(34, 211, 238, 0.6);
-            --accent-priv-dim: rgba(91, 156, 255, 0.55);
-            --text-muted: rgba(148, 170, 205, 0.55);
-            --btn-bg: rgba(30, 58, 138, 0.14);
-            --btn-bg-hover: rgba(30, 58, 138, 0.28);
-            --btn-border: rgba(56, 110, 200, 0.25);
-            --btn-text: #9db4d8;
-            --input-bg: rgba(2, 6, 16, 0.9);
-            --gen-bg: linear-gradient(135deg, rgba(34, 211, 238, 0.14), rgba(30, 58, 138, 0.28));
-            --gen-bg-hover: linear-gradient(135deg, rgba(34, 211, 238, 0.24), rgba(30, 58, 138, 0.4));
-            --gen-border: rgba(34, 211, 238, 0.4);
-            --gen-border-hover: rgba(34, 211, 238, 0.65);
-            --gen-text: #22d3ee;
-            --gen-glow: rgba(34, 211, 238, 0.2);
-            --orb1: rgba(34, 211, 238, 0.05);
-            --orb2: rgba(30, 64, 175, 0.10);
-            --orb3: rgba(30, 58, 138, 0.08);
-            --grid: rgba(34, 211, 238, 0.02);
-            --toggle-track: #0b1730;
-            --toggle-thumb: #22d3ee;
-            --danger: #f87171;
-        }
-        body.light { --danger: #dc2626; }
-        .endpoint-locked { opacity: 0.4; pointer-events: none; }
-
-        /* Icon & button fixes */
         .btn-icon { width: 16px; height: 16px; flex-shrink: 0; }
         button svg { flex-shrink: 0; }
         button:focus-visible, .modern-input:focus-visible, .textarea1:focus-visible {
             outline: 2px solid var(--accent-pub);
             outline-offset: 2px;
         }
-        .modern-secondary-btn { gap: 0.4rem; }
-        .modern-secondary-btn:hover { border-color: var(--border-accent-pub); }
 
-        /* Pill navbar */
         .pill-nav {
             display: flex;
             gap: 4px;
@@ -1148,7 +1112,6 @@
         }
         @media (max-width: 768px) { .pill-tab { padding: 0.5rem 1rem; font-size: 0.8rem; } }
 
-        /* Converter tab theme */
         body.dark.tab-conv {
             --accent-pub: #fb923c;
             --accent-pub-dim: rgba(251, 146, 60, 0.6);
@@ -1186,11 +1149,52 @@
             background-image: linear-gradient(90deg, #ea580c 0%, #d97706 100%);
             filter: drop-shadow(0 1px 4px rgba(234, 88, 12, 0.15));
         }
-    
+
         .modern-input.input-invalid { border-color: #ff5c6c !important; }
-        .field-hint { display: block; font-size: 0.68rem; color: var(--text-muted); margin: 0.1rem 0 0.6rem; line-height: 1.6; }
-        .field-warn { display: block; font-size: 0.68rem; color: #ff7b88; margin: 0.15rem 0 0.5rem; line-height: 1.5; }
+        .field-warn { display: block; font-size: 0.68rem; color: #ff7b88; margin: 0.25rem 0 0.5rem; line-height: 1.5; }
         .field-warn:empty { display: none; }
+
+        .help-row { display: flex; align-items: center; gap: 0.4rem; }
+        .help-row > .settings-group-title { flex: 1; }
+        .help-btn { width: 18px; height: 18px; flex: 0 0 18px; padding: 0; border-radius: 50%; border: 1px solid var(--text-muted); background: transparent; color: var(--text-muted); font-size: 0.7rem; font-weight: 700; line-height: 1; cursor: pointer; }
+        .help-btn.active { color: var(--accent-pub); border-color: var(--accent-pub); }
+        .cps-compact .help-btn { height: 18px; font-size: 0.7rem; }
+        .help-box { white-space: pre-line; font-size: 0.72rem; line-height: 1.75; color: var(--text-muted); background: var(--input-bg); border: 1px solid var(--border); border-radius: 6px; padding: 0.5rem 0.65rem; margin: 0.2rem 0 0.6rem; }
+        body.lang-fa .help-box { direction: rtl; text-align: right; }
+        body.lang-en .help-box { direction: ltr; text-align: left; }
+
+        .cps-dd { position: relative; flex: 1; }
+        .cps-dd.cps-dd-sm { flex: 0 0 54px; }
+        .cps-dd > .modern-secondary-btn { width: 100%; }
+        .cps-menu { position: absolute; top: calc(100% + 4px); inset-inline-start: 0; min-width: 100%; z-index: 30; display: flex; flex-direction: column; gap: 2px; padding: 0.25rem; background: var(--input-bg); border: 1px solid var(--border); border-radius: 6px; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35); }
+        .cps-menu.hidden { display: none; }
+        .cps-opt { font-family: monospace; font-size: 0.72rem; padding: 0.3rem 0.55rem; border: none; border-radius: 4px; background: transparent; color: var(--text-primary); cursor: pointer; text-align: start; white-space: nowrap; }
+        .cps-opt:hover, .cps-opt.active { background: rgba(127, 127, 127, 0.18); color: var(--accent-pub); }
+
+        .musor1 > .help-row:has(> .modern-checkbox) { margin-top: 0.9rem; padding-top: 0.75rem; border-top: 1px dashed var(--border); }
+        .musor1 > .custom-inputs { margin-top: 0.4rem; }
+        .awg-grid { display: grid; gap: 0.6rem; margin-bottom: 0.75rem; }
+        .awg-grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .awg-grid .input-group { min-width: 0; }
+        .awg-grid .input-group.span-2 { grid-column: 1 / -1; }
+        .awg-grid .input-label { text-transform: none; font-size: 0.7rem; overflow-wrap: anywhere; }
+        .awg-grid .modern-input { width: 100%; min-width: 0; box-sizing: border-box; text-align: center; }
+        .set-selector-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.4rem; margin-bottom: 0.6rem; }
+        .set-selector-row .amnezia-set-btn { width: 100%; min-width: 0; padding-left: 0.3rem; padding-right: 0.3rem; display: inline-flex; align-items: center; justify-content: center; gap: 0.3rem; }
+        .cps-compact { display: flex; gap: 0.3rem; flex-wrap: wrap; align-items: center; margin-bottom: 0.5rem; }
+        .cps-compact > * { min-width: 0; font-size: 0.72rem; height: 32px; padding-top: 0; padding-bottom: 0; }
+        .cps-compact > .randombtn, .cps-compact > .cps-dd { flex: 1 1 64px; }
+        .cps-compact > .cps-dd.cps-dd-sm { flex: 0 0 54px; }
+        .cps-compact .modern-secondary-btn { width: 100%; padding-left: 0.4rem; padding-right: 0.4rem; }
+        .cps-compact > .help-btn { flex: 0 0 18px; width: 18px; padding: 0; }
+        .cps-row { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.4rem; }
+        .cps-row:last-of-type { margin-bottom: 0; }
+        .cps-row .input-label { flex: 0 0 40px; width: 40px; text-transform: none; }
+        .cps-row .modern-input { flex: 1; min-width: 0; }
+        .awg-random-btn { width: 100%; margin-top: 0.1rem; }
+        .modern-secondary-btn .btn-icon { margin: 0; }
+        .set-selector-row .btn-icon, .cps-compact .btn-icon { width: 14px; height: 14px; }
+        .awg-reset-btn { width: 100%; margin-top: 0.9rem; }
     </style>
 </head>
 <body class="lang-fa dark">
@@ -1201,13 +1205,12 @@
     <div class="orb orb-3"></div>
 
     <div class="wrapper">
-      <!-- Top controls -->
       <div class="lang-switcher-text">
           <button id="lang-toggle-btn" class="lang-text-btn" onclick="toggleLanguage()">En</button>
       </div>
 
       <div class="theme-toggle-container">
-          <button class="theme-toggle" id="themeToggle">
+          <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
             <span class="theme-icon sun">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
@@ -1227,7 +1230,6 @@
           </button>
       </div>
 
-      <!-- Header -->
       <div class="header">
           <div class="main-title-group">
               <h1 class="main-title-primary">AMNEZIA VPN</h1>
@@ -1235,14 +1237,12 @@
           </div>
       </div>
       
-      <!-- Navigation -->
       <nav class="pill-nav" id="pillNav">
           <button type="button" class="pill-tab active" data-tab="gen"><svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span data-i18n="nav_generate">ساخت کانفیگ</span></button>
           <button type="button" class="pill-tab" data-tab="conv"><svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg><span data-i18n="nav_convert">کانورتور</span></button>
       </nav>
 
       <div class="container-columns">
-          <!-- Settings panel -->
           <div class="container2 active-accent">
               <div class="corner-accent corner-top-left"></div>
               <div class="corner-accent corner-bottom-right"></div>
@@ -1280,16 +1280,17 @@
                       </div>
                       <div style="flex: 1; display: flex; flex-direction: column; gap: 0.25rem;">
                           <label class="input-label" style="font-size: 0.75rem;">MTU</label>
-                          <input id="custom_mtu" class="modern-input" placeholder="1280" type="number">
+                          <input id="custom_mtu" class="modern-input" placeholder="1280" type="number" min="576" max="1500">
                       </div>
                   </div>
               </div>
 
               <div class="musor1">
-                  <div class="settings-group-title" data-i18n="junk_packet_settings">
-                    <span style="width: 5px; height: 5px; border-radius: 50%; background: var(--accent-priv); display: inline-block;"></span>
-                    تنظیمات پکت‌ها (Junk Packets)
-                  </div>
+                  <div class="help-row"><div class="settings-group-title">
+                    <span style="width: 5px; height: 5px; border-radius: 50%; background: var(--accent-priv); display: inline-block; flex-shrink: 0;"></span>
+                    <span data-i18n="junk_packet_settings">تنظیمات پکت‌ها (Junk Packets)</span>
+                  </div><button type="button" class="help-btn" data-help="help_junk" aria-label="help">!</button></div>
+                  <div class="help-box hidden" id="help_junk" data-i18n="help_junk"></div>
 
                   <div class="junk-options-row">
                       <label>
@@ -1320,36 +1321,37 @@
                           <span class="radio-fakeradio"></span>
                           <div class="option-info">
                               <span class="option-label" data-i18n="custom_settings">دلخواه</span>
-                              <span class="option-sublabel">سفارشی</span>
+                              <span class="option-sublabel" data-i18n="custom_sublabel">سفارشی</span>
                           </div>
                         </div>
                       </label>
                   </div>
 
-                  <label class="modern-checkbox" id="amnezia15-toggle-label">
+                  <div class="help-row"><label class="modern-checkbox" id="amnezia15-toggle-label">
                       <div class="checkbox">
                           <input type="checkbox" id="enableAmnezia15" class="hidden" checked/>
                           <span class="checkmark"></span>
                           <span class="option-label amnezia15-label" style="margin-right: 8px; margin-left: 8px;" data-i18n="enable_15">فعالسازی پارامترهای آمینزیا 1.5 (I1-I5)</span>
                       </div>
-                  </label>
+                  </label><button type="button" class="help-btn" data-help="help_15" aria-label="help">!</button></div>
+                  <div class="help-box hidden" id="help_15" data-i18n="help_15"></div>
               
                   <div id="standard-junk-inputs" class="custom-inputs hidden">
                       <div class="custom-inputs-row">
                           <div class="input-group">
                               <label class="input-label">jc</label>
-                              <input id="jc1" class="modern-input" type="number" placeholder="3">
+                              <input id="jc1" class="modern-input" type="number" min="0" max="128" placeholder="3">
                           </div>
                           <div class="input-group">
                               <label class="input-label">jmin</label>
-                              <input id="jmin1" class="modern-input" type="number" placeholder="1">
+                              <input id="jmin1" class="modern-input" type="number" min="0" max="1279" placeholder="1">
                           </div>
                           <div class="input-group">
                               <label class="input-label">jmax</label>
-                              <input id="jmax1" class="modern-input" type="number" placeholder="3">
+                              <input id="jmax1" class="modern-input" type="number" min="0" max="1280" placeholder="3">
                           </div>
                       </div>
-                      <button class="randombtn modern-secondary-btn" id="randomJunkBtn" style="width: 100%;">
+                      <button type="button" class="randombtn modern-secondary-btn awg-random-btn" id="randomJunkBtn">
                           <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg><span data-i18n="generate_random">تولید مقادیر تصادفی</span>
                       </button>
                   </div>
@@ -1358,47 +1360,60 @@
                       <div class="settings-group-title amnezia15-group-title" data-i18n="amnezia_params">پارامترهای آمینزیا نسخه 1.5</div>
                       <small class="amnezia15-doc" style="display: block; margin-bottom: 0.5rem; color: var(--text-muted); font-size: 0.7rem;">
                           <span data-i18n="amnezia15_note_prefix">برای جزییات بیشتر مستندات آمینزیا را </span>
-                          <a target="_blank" href="https://docs.amnezia.org/documentation/amnezia-wg/" style="color: var(--accent-pub);">مطالعه کنید</a>.
+                          <a target="_blank" rel="noopener" href="https://docs.amnezia.org/documentation/amnezia-wg/" style="color: var(--accent-pub);" data-i18n="amnezia15_note_link">مطالعه کنید</a>.
                       </small>
-                      <div class="set-selector-row" style="display: flex; gap: 0.4rem; margin-bottom: 0.6rem; flex-wrap: wrap;">
-                          <button type="button" class="randombtn modern-secondary-btn amnezia-set-btn" data-set="1" style="flex: 1; min-width: 60px;">Set 1</button>
-                          <button type="button" class="randombtn modern-secondary-btn amnezia-set-btn" data-set="2" style="flex: 1; min-width: 60px;">Set 2</button>
-                          <button type="button" class="randombtn modern-secondary-btn amnezia-set-btn" data-set="3" style="flex: 1; min-width: 60px;">Set 3</button>
-                          <button type="button" class="randombtn modern-secondary-btn amnezia-set-btn" data-set="4" style="flex: 1; min-width: 60px;">Set 4</button>
+                      <div class="set-selector-row">
+                          <button type="button" class="randombtn modern-secondary-btn amnezia-set-btn" data-set="1"><svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>Set 1</button>
+                          <button type="button" class="randombtn modern-secondary-btn amnezia-set-btn" data-set="2"><svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>Set 2</button>
                       </div>
-                      <div class="input-row" style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.4rem;">
-                          <label class="input-label" style="width: 40px;">I1 =</label>
-                          <input id="i1_1" class="modern-input" placeholder="مقدار پیش‌فرض یا خالی">
+                      <div class="cps-tools cps-compact">
+                          <input type="hidden" id="cpsStyle" value="mix">
+                          <input type="hidden" id="cpsCount" value="3">
+                          <button type="button" class="randombtn modern-secondary-btn" id="randomCpsBtn"><svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg><span data-i18n="cps_random">رندوم</span></button>
+                          <div class="cps-dd">
+                              <button type="button" class="randombtn modern-secondary-btn" id="cpsStyleBtn">Mix ▾</button>
+                              <div class="cps-menu hidden" id="cpsStylePop"><button type="button" class="cps-opt" data-cps-style="mix">Mix</button><button type="button" class="cps-opt" data-cps-style="quic">QUIC</button><button type="button" class="cps-opt" data-cps-style="dns">DNS</button><button type="button" class="cps-opt" data-cps-style="sip">SIP</button></div>
+                          </div>
+                          <div class="cps-dd cps-dd-sm">
+                              <button type="button" class="randombtn modern-secondary-btn" id="cpsCountBtn">3 ▾</button>
+                              <div class="cps-menu hidden" id="cpsCountPop"><button type="button" class="cps-opt" data-cps-count="1">1</button><button type="button" class="cps-opt" data-cps-count="2">2</button><button type="button" class="cps-opt" data-cps-count="3">3</button><button type="button" class="cps-opt" data-cps-count="4">4</button><button type="button" class="cps-opt" data-cps-count="5">5</button></div>
+                          </div>
+                          <button type="button" class="help-btn" data-help="help_cps" aria-label="help">!</button>
                       </div>
-                      <div class="input-row" style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.4rem;">
-                          <label class="input-label" style="width: 40px;">I2 =</label>
-                          <input id="i2_1" class="modern-input" placeholder="مقدار I2">
+                      <div class="help-box hidden" id="help_cps" data-i18n="help_cps"></div>
+                      <div class="cps-row">
+                          <label class="input-label">I1 =</label>
+                          <input id="i1_1" class="modern-input cps-input" data-i18n-placeholder="i1_placeholder" placeholder="مقدار I1 (خالی = ارسال نشود)">
                       </div>
-                      <div class="input-row" style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.4rem;">
-                          <label class="input-label" style="width: 40px;">I3 =</label>
-                          <input id="i3_1" class="modern-input" placeholder="مقدار I3">
+                      <div class="cps-row">
+                          <label class="input-label">I2 =</label>
+                          <input id="i2_1" class="modern-input cps-input" data-i18n-placeholder="i2_placeholder" placeholder="مقدار I2">
                       </div>
-                      <div class="input-row" style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.4rem;">
-                          <label class="input-label" style="width: 40px;">I4 =</label>
-                          <input id="i4_1" class="modern-input" placeholder="مقدار I4">
+                      <div class="cps-row">
+                          <label class="input-label">I3 =</label>
+                          <input id="i3_1" class="modern-input cps-input" data-i18n-placeholder="i3_placeholder" placeholder="مقدار I3">
                       </div>
-                      <div class="input-row" style="display: flex; align-items: center; gap: 0.5rem;">
-                          <label class="input-label" style="width: 40px;">I5 =</label>
-                          <input id="i5_1" class="modern-input" placeholder="مقدار I5">
+                      <div class="cps-row">
+                          <label class="input-label">I4 =</label>
+                          <input id="i4_1" class="modern-input cps-input" data-i18n-placeholder="i4_placeholder" placeholder="مقدار I4">
+                      </div>
+                      <div class="cps-row">
+                          <label class="input-label">I5 =</label>
+                          <input id="i5_1" class="modern-input cps-input" data-i18n-placeholder="i5_placeholder" placeholder="مقدار I5">
                       </div>
                       <small id="cps-warn" class="field-warn"></small>
                   </div>
 
-                  <label class="modern-checkbox" id="amnezia3-toggle-label">
+                  <div class="help-row"><label class="modern-checkbox" id="amnezia3-toggle-label">
                       <div class="checkbox">
                           <input type="checkbox" id="enableAmnezia3" class="hidden"/>
                           <span class="checkmark"></span>
                           <span class="option-label" style="margin-right: 8px; margin-left: 8px;" data-i18n="enable_3">فعالسازی آمینزیا 3.0</span>
                       </div>
-                  </label>
+                  </label><button type="button" class="help-btn" data-help="help_3" aria-label="help">!</button></div>
+                  <div class="help-box hidden" id="help_3" data-i18n="help_3"></div>
                   <div id="amnezia3-inputs" class="custom-inputs hidden">
-                      <small class="field-hint" data-i18n="awg3_hint">فقط با کلاینت‌های پشتیبان AmneziaWG 3.x کار می‌کنه؛ کلاینت قدیمی کل کانفیگ رو رد می‌کنه. مقدار هر فیلد تکی (مثل 30) یا بازه (مثل 27-97) هست.</small>
-                      <div class="custom-inputs-row">
+                      <div class="awg-grid cols-2">
                           <div class="input-group">
                               <label class="input-label">ContentPaddingAddition</label>
                               <input id="awg3_cpa" class="modern-input" placeholder="27-97">
@@ -1411,8 +1426,6 @@
                               <label class="input-label">KeepaliveTimeout</label>
                               <input id="awg3_kt" class="modern-input" placeholder="9-16">
                           </div>
-                      </div>
-                      <div class="custom-inputs-row">
                           <div class="input-group">
                               <label class="input-label">RejectAfterTime</label>
                               <input id="awg3_rat" class="modern-input" placeholder="171-196">
@@ -1425,45 +1438,23 @@
                               <label class="input-label">RekeyTimeout</label>
                               <input id="awg3_rt" class="modern-input" placeholder="6-9">
                           </div>
+                          <div class="input-group span-2">
+                              <label class="input-label">PersistentKeepalive</label>
+                              <input id="awg3_pk" class="modern-input" data-i18n-placeholder="pk_placeholder" placeholder="اختیاری (مثلاً 20-30 یا 25)">
+                          </div>
                       </div>
                       <small id="awg3-warn" class="field-warn"></small>
-                      <button type="button" class="randombtn modern-secondary-btn" id="randomAwg3Btn" style="width: 100%;">
+                      <button type="button" class="randombtn modern-secondary-btn awg-random-btn" id="randomAwg3Btn">
                           <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg><span data-i18n="generate_random">تولید مقادیر تصادفی</span>
                       </button>
                   </div>
 
-                  <label class="modern-checkbox" id="amnezia31-toggle-label">
-                      <div class="checkbox">
-                          <input type="checkbox" id="enableAmnezia31" class="hidden"/>
-                          <span class="checkmark"></span>
-                          <span class="option-label" style="margin-right: 8px; margin-left: 8px;" data-i18n="enable_31">فعالسازی آمینزیا 3.1</span>
-                      </div>
-                  </label>
-                  <div id="amnezia31-inputs" class="custom-inputs hidden">
-                      <small class="field-hint" data-i18n="awg31_hint">Random trailers ممکنه با سرور WireGuard معمولی (مثل WARP) سازگار نباشه؛ اگه وصل نشد اول اونو خاموش کن.</small>
-                      <label class="modern-checkbox">
-                          <div class="checkbox">
-                              <input type="checkbox" id="awg31_trailers" class="hidden" checked/>
-                              <span class="checkmark"></span>
-                              <span class="option-label" style="margin-right: 8px; margin-left: 8px;">Random trailers</span>
-                          </div>
-                      </label>
-                      <label class="modern-checkbox">
-                          <div class="checkbox">
-                              <input type="checkbox" id="awg31_cookies" class="hidden" checked/>
-                              <span class="checkmark"></span>
-                              <span class="option-label" style="margin-right: 8px; margin-left: 8px;">Disable cookies</span>
-                          </div>
-                      </label>
-                  </div>
-
-                  <button type="button" class="randombtn modern-secondary-btn" id="resetAwgBtn" style="width: 100%; margin-top: 0.75rem;">
-                      <span data-i18n="reset_awg">بازنشانی تنظیمات آمینزیا</span>
+                  <button type="button" class="randombtn modern-secondary-btn awg-reset-btn" id="resetAwgBtn">
+                      <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg><span data-i18n="reset_awg">بازنشانی تنظیمات آمینزیا</span>
                   </button>
               </div>
           </div>
 
-          <!-- Output panel -->
           <div class="container active-accent">
               <div class="corner-accent corner-top-left"></div>
               <div class="corner-accent corner-bottom-right"></div>
@@ -1508,7 +1499,6 @@
     </div>
   </div>
 
-  <!-- Download modal -->
   <button class="cyber-download-trigger" id="downloadTriggerBtn" onclick="toggleDownloadPopup()" title="Download Amnezia VPN">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
@@ -1524,7 +1514,7 @@
           
           <div class="modal-header">
               <span class="modal-title">GET AMNEZIA App</span>
-              <button class="modal-close-btn" onclick="toggleDownloadPopup()">
+              <button class="modal-close-btn" onclick="toggleDownloadPopup()" aria-label="Close">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                       <line x1="18" y1="6" x2="6" y2="18"></line>
                       <line x1="6" y1="6" x2="18" y2="18"></line>
@@ -1533,12 +1523,12 @@
           </div>
           
           <div class="modal-body">
-              <a href="https://play.google.com/store/apps/details?id=org.amnezia.vpn" target="_blank" class="modal-link-item">
+              <a href="https://play.google.com/store/apps/details?id=org.amnezia.vpn" target="_blank" rel="noopener" class="modal-link-item">
                   <img src="https://img.icons8.com/?size=100&id=L1ws9zn2uD01&format=png&color=000000" class="modal-icon" alt="Google Play">
                   <span class="modal-link-text">Amnezia VPN android</span>
               </a>
               
-              <a href="https://apps.apple.com/app/amnezia-vpn/id1605311531" target="_blank" class="modal-link-item">
+              <a href="https://apps.apple.com/app/amnezia-vpn/id1605311531" target="_blank" rel="noopener" class="modal-link-item">
                   <img src="https://img.icons8.com/?size=100&id=4PbFeZOKAc61&format=png&color=000000" class="modal-icon" alt="App Store">
                   <span class="modal-link-text">Amnezia VPN iOS</span>
               </a>
@@ -1546,24 +1536,22 @@
       </div>
   </div>
 
-  <!-- Footer -->
   <div class="footer-container">
     <div class="credit-text">ÐΛɌ₭ᑎΞ𐒡𐒡🗽𓄂𓆃</div>
     <div class="social-links">
-        <a href="https://t.me/ConfigWireguard" target="_blank" class="donation-btn" title="Telegram Channel">
-            <img src="https://img.icons8.com/?size=100&id=efFfwotdkiU5&format=png&color=000000" class="social-icon" alt="Telegram">
+        <a href="https://t.me/ConfigWireguard" target="_blank" rel="noopener" class="donation-btn" title="Telegram Channel" aria-label="Telegram">
+            <svg class="social-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 4.37a1.1 1.1 0 0 0-1.5-1.03L2.9 10.1c-.9.36-.88 1.64.03 1.97l4.3 1.55 1.66 5.3c.2.65 1.02.85 1.5.37l2.4-2.36 4.4 3.24c.6.44 1.45.11 1.6-.62l2.99-14.2zM9.1 13.4l7.9-5-6.3 5.9-.25 2.7-1.35-3.6z"/></svg>
         </a>
-        <a href="https://github.com/DarknessShade/Amnezia-VPN-Config" target="_blank" class="donation-btn" title="GitHub Repository">
-            <img src="https://img.icons8.com/?size=100&id=5mIvDYZUWDCF&format=png&color=000000" class="social-icon" alt="GitHub">
+        <a href="https://github.com/DarknessShade/Amnezia-VPN-Config" target="_blank" rel="noopener" class="donation-btn" title="GitHub Repository" aria-label="GitHub">
+            <svg class="social-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12c0 5.08 3.29 9.38 7.86 10.9.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5z"/></svg>
         </a>
     </div>
   </div>
 
   <script>
-    // Constants
-    const AMNEZIA_KEYS = ['jc', 'jmin', 'jmax', 's1', 's2', 's3', 's4', 'h1', 'h2', 'h3', 'h4', 'headerprotectionkey'];
-    // Server-matching params: kept from an imported config instead of being overwritten by the UI
-    const SERVER_KEYS = ['s1', 's2', 's3', 's4', 'h1', 'h2', 'h3', 'h4', 'headerprotectionkey'];
+    const DEFAULT_FALLBACK_ENDPOINT = 'engage.cloudflareclient.com:2408';
+    const AMNEZIA_KEYS = ['jc', 'jmin', 'jmax', 's1', 's2', 's3', 's4', 'h1', 'h2', 'h3', 'h4', 'headerprotectionkey', 'randomtrailers', 'disablecookies'];
+    const SERVER_KEYS = ['s1', 's2', 's3', 's4', 'h1', 'h2', 'h3', 'h4', 'headerprotectionkey', 'randomtrailers', 'disablecookies'];
     const AMNEZIA15_KEYS = ['i1', 'i2', 'i3', 'i4', 'i5'];
     const AMNEZIA15_SETS = {
       1: {
@@ -1574,15 +1562,6 @@
       2: {
         i1: '<b 0x494e56495445207369703a626f624062696c6f78692e636f6d205349502f322e300d0a5669613a205349502f322e302f55445020706333332e61746c616e74612e636f6d3b6272616e63683d7a39684734624b3737366173646864730d0a4d61782d466f7277617264733a2037300d0a546f3a20426f62203c7369703a626f624062696c6f78692e636f6d3e0d0a46726f6d3a20416c696365203c7369703a616c6963654061746c616e74612e636f6d3e3b7461673d313932383330313737340d0a43616c6c2d49443a20613834623463373665363637313040706333332e61746c616e74612e636f6d0d0a435365713a2033313431353920494e564954450d0a436f6e746163743a203c7369703a616c69636540706333332e61746c616e74612e636f6d3e0d0a436f6e74656e742d547970653a206170706c69636174696f6e2f7364700d0a436f6e74656e742d4c656e6774683a20300d0a0d0a>',
         i2: '<b 0x5349502f322e302031303020547279696e670d0a5669613a205349502f322e302f55445020706333332e61746c616e74612e636f6d3b6272616e63683d7a39684734624b3737366173646864730d0a546f3a20426f62203c7369703a626f624062696c6f78692e636f6d3e0d0a46726f6d3a20416c696365203c7369703a616c6963654061746c616e74612e636f6d3e3b7461673d313932383330313737340d0a43616c6c2d49443a20613834623463373665363637313040706333332e61746c616e74612e636f6d0d0a435365713a2033313431353920494e564954450d0a436f6e74656e742d4c656e6774683a20300d0a0d0a>',
-        i3: '', i4: '', i5: ''
-      },
-      3: {
-        i1: '<b 0xce000000010897a297ecc34cd6dd000044d0ec2e2e1ea2991f467ace4222129b5a098823784694b4897b9986ae0b7280135fa85e196d9ad980b150122129ce2a9379531b0fd3e871ca5fdb883c369832f730e272d7b8b74f393f9f0fa43f11e510ecb2219a52984410c204cf875585340c62238e14ad04dff382f2c200e0ee22fe743b9c6b8b043121c5710ec289f471c91ee414fca8b8be8419ae8ce7ffc53837f6ade262891895f3f4cecd31bc93ac5599e18e4f01b472362b8056c3172b513051f8322d1062997ef4a383b01706598d08d48c221d30e74c7ce000cdad36b706b1bf9b0607c32ec4b3203a4ee21ab64df336212b9758280803fcab14933b0e7ee1e04a7becce3e2633f4852585c567894a5f9efe9706a151b615856647e8b7dba69ab357b3982f554549bef9256111b2d67afde0b496f16962d4957ff654232aa9e845b61463908309cfd9de0a6abf5f425f577d7e5f6440652aa8da5f73588e82e9470f3b21b27b28c649506ae1a7f5f15b876f56abc4615f49911549b9bb39dd804fde182bd2dcec0c33bad9b138ca07d4a4a1650a2c2686acea05727e2a78962a840ae428f55627516e73c83dd8893b02358e81b524b4d99fda6df52b3a8d7a5291326e7ac9d773c5b43b8444554ef5aea104a738ed650aa979674bbed38da58ac29d87c29d387d80b526065baeb073ce65f075ccb56e47533aef357dceaa8293a523c5f6f790be90e4731123d3c6152a70576e90b4ab5bc5ead01576c68ab633ff7d36dcde2a0b2c68897e1acfc4d6483aaaeb635dd63c96b2b6a7a2bfe042f6aed82e5363aa850aace12ee3b1a93f30d8ab9537df483152a5527faca21efc9981b304f11fc95336f5b9637b174c5a0659e2b22e159a9fed4b8e93047371175b1d6d9cc8ab745f3b2281537d1c75fb9451871864efa5d184c38c185fd203de206751b92620f7c369e031d2041e152040920ac2c5ab5340bfc9d0561176abf10a147287ea90758575ac6a9f5ac9f390d0d5b23ee12af583383d994e22c0cf42383834bcd3ada1b3825a0664d8f3fb678261d57601ddf94a8a68a7c273a18c08aa99c7ad8c6c42eab67718843597ec9930457359dfdfbce024afc2dcf9348579a57d8d3490b2fa99f278f1c37d87dad9b221acd575192ffae1784f8e60ec7cee4068b6b988f0433d96d6a1b1865f4e155e9fe020279f434f3bf1bd117b717b92f6cd1cc9bea7d45978bcc3f24bda631a36910110a6ec06da35f8966c9279d130347594f13e9e07514fa370754d1424c0a1545c5070ef9fb2acd14233e8a50bfc5978b5bdf8bc1714731f798d21e2004117c61f2989dd44f0cf027b27d4019e81ed4b5c31db347c4a3a4d85048d7093cf16753d7b0d15e078f5c7a5205dc2f87e330a1f716738dce1c6180e9d02869b5546f1c4d2748f8c90d9693cba4e0079297d22fd61402dea32ff0eb69ebd65a5d0b687d87e3a8b2c42b648aa723c7c7daf37abcc4bb85caea2ee8f55bec20e913b3324ab8f5c3304f820d42ad1b9f2ffc1a3af9927136b4419e1e579ab4c2ae3c776d293d397d575df181e6cae0a4ada5d67ecea171cca3288d57c7bbdaee3befe745fb7d634f70386d873b90c4d6c6596bb65af68f9e5121e67ebf0d89d3c909ceedfb32ce9575a7758ff080724e1ab5d5f43074ecb53a479af21ed03d7b6899c36631c0166f9d47e5e1d4528a5d3d3f744029c4b1c190cbfbad06f5f83f7ad0429fa9a2719c56ffe3783460e166de2d8>',
-        i2: '', i3: '', i4: '', i5: ''
-      },
-      4: {
-        i1: '<b 0xc9000000010865c53e353e764f78000040f71a98358758134be2168c4f27f146594d1da19dfbae743bd10cabfbd094bbde6c3f93b480ac6e4e00b4d7b6d4c35d361c9f13974c45931324c0337e3242842922e7bc848eae433ce7d35bf5f68096a305f4afd6a6f69261253690a1c460a4b8fafb2e854efea6d1e6c9f3348addf7708139096dc051dd15ab37712a474d8d17d979f0a0bffff944e674308811be76418254963e5ec7bc777a3da75fe248b7249d83aecfb9aef3d2095424102aa66287a638172d30791146e09a4edad0adbd420331cea21b1e5e24196e3b20c33c1e9d97521cf86908b70464a924bdf991601b897fc1d04c85ae68f09f3bbfc042885fc57833ebdce3fa4a><r 954>',
-        i2: '<b 0x7b2ae6fc5944ff7892><r 53>',
         i3: '', i4: '', i5: ''
       }
     };
@@ -1596,12 +1575,20 @@
         junk_packet_settings: "تنظیمات پکت‌ها (Junk Packets)",
         enable_15: "فعالسازی پارامترهای آمینزیا 1.5 (I1-I5)",
         enable_3: "فعالسازی آمینزیا 3.0",
-        enable_31: "فعالسازی آمینزیا 3.1",
         light_option: "سبک",
         heavy_option: "سنگین",
         custom_settings: "دلخواه",
+        custom_sublabel: "سفارشی",
         generate_random: "تولید مقادیر تصادفی",
         amnezia_params: "پارامترهای آمینزیا v1.5",
+        amnezia15_note_prefix: "برای جزییات بیشتر مستندات آمینزیا را ",
+        amnezia15_note_link: "مطالعه کنید",
+        i1_placeholder: "مقدار I1 (خالی = ارسال نشود)",
+        i2_placeholder: "مقدار I2",
+        i3_placeholder: "مقدار I3",
+        i4_placeholder: "مقدار I4",
+        i5_placeholder: "مقدار I5",
+        pk_placeholder: "اختیاری (مثلاً 20-30 یا 25)",
         fetching_warp: "در حال دریافت و تحلیل کانفیگ...",
         warp_fetched: "کانفیگ AmneziaWG با موفقیت ساخته شد!",
         fetch_warp: "ساخت کانفیگ AmneziaWG",
@@ -1609,21 +1596,29 @@
         nothing_to_copy: "چیزی برای کپی کردن وجود ندارد.",
         select_ip_placeholder: "-- انتخاب آی‌پی تمیز کلودفلر --",
         loading_ips: "در حال دریافت ای پی ها...",
+        ips_not_found: "آی‌پی تمیز دریافت نشد (می‌توانید دستی وارد کنید)",
+        retry_ips: "تلاش مجدد",
         input_config_label: "کانفیگ ورودی (WireGuard / WARP)",
         input_config_placeholder: "کانفیگ خودت رو اینجا paste کن...",
         import_file: "ایمپورت فایل کانفیگ",
         clear_input: "پاک کردن",
         invalid_config: "کانفیگ نامعتبر است (PrivateKey یا PublicKey پیدا نشد)",
+        invalid_endpoint: "فرمت Endpoint نامعتبر است (مثال: 162.159.192.1:2408)",
         imported_ok: "کانفیگ دریافت و تبدیل شد!",
         nav_generate: "ساخت کانفیگ",
         nav_convert: "کانورتور",
         convert_btn: "تبدیل کانفیگ",
         change_endpoint: "تغییر Endpoint کانفیگ",
-        awg3_hint: "فقط با کلاینت‌های پشتیبان AmneziaWG 3.x کار می‌کنه؛ کلاینت قدیمی کل کانفیگ رو رد می‌کنه. مقدار هر فیلد تکی (مثل 30) یا بازه (مثل 27-97) هست.",
-        awg31_hint: "Random trailers ممکنه با سرور WireGuard معمولی (مثل WARP) سازگار نباشه؛ اگه وصل نشد اول اونو خاموش کن.",
         reset_awg: "بازنشانی تنظیمات آمینزیا",
-        cps_invalid: "فرمت نامعتبر در:",
-        range_invalid: "بازه نامعتبر (عدد یا a-b، حداکثر 65535):"
+        help_junk: "پکت‌های آشغال (Junk): چند پکت بی‌معنی قبل از هندشیک فرستاده می‌شه تا الگوی شروع اتصال شناسایی نشه.\nJc = تعداد پکت‌ها (۰ تا ۱۲۸؛ عدد ۰ یعنی خاموش)\nJmin / Jmax = کمترین و بیشترین اندازه هر پکت به بایت (حداکثر ۱۲۸۰)\nسبک: سریع و کم‌حجم. سنگین: پکت بیشتر و بزرگ‌تر، پنهان‌کاری بهتر ولی کمی کندتر. دلخواه: خودت بنویس یا رندوم بزن.",
+        help_15: "پارامترهای ۱.۵ (I1 تا I5): قبل از هندشیک تا ۵ پکت UDP با امضای دلخواه (CPS) فرستاده می‌شه تا ترافیک شبیه QUIC، DNS، SIP و... بشه.\nI1 امضای اصلیه (نمونه یه پروتکل واقعی)، I2 تا I5 اختیاری‌ان و آنتروپی اضافه می‌کنن. فیلد خالی ارسال نمی‌شه.\nSet 1 و 2: امضاهای آماده. چون بین همه مشترکه ممکنه راحت‌تر شناسایی بشه؛ رندوم بهتره.\nفرمت: تگ‌ها پشت هم و بدون فاصله، مثل ‎<b 0xc300><r 20><t>‎",
+        help_cps: "رندوم: I1 تا I5 رو از نو می‌سازه.\nمنوی اول (ترکیبی/Mix): پروتکلی که I1 تقلید می‌کنه؛ ترکیبی یکی رو تصادفی انتخاب می‌کنه.\nمنوی دوم (عدد): تعداد پکت‌ها از I1 تا I5.",
+        help_3: "آمینزیا ۳.۰: فقط کلاینت‌هایی که ۳ رو پشتیبانی کنن؛ بقیه کل کانفیگ رو رد می‌کنن. هر فیلد عدد یا بازه است (مثل 27-97) و با بازه، هر بار یه مقدار رندوم ازش انتخاب می‌شه.\nContentPaddingAddition: بایت رندوم اضافه به پکت‌های داده\nMaxHandshakeAttempts: حداکثر تلاش مجدد هندشیک\nKeepaliveTimeout: فاصله تا ارسال keepalive (ثانیه)\nRejectAfterTime: اگه این مدت دیتایی نیاد هندشیک جدید شروع می‌شه (باید از RekeyAfterTime بزرگ‌تر باشه)\nRekeyAfterTime: فاصله تا هندشیک مجدد\nRekeyTimeout: تایم‌اوت هندشیک\nPersistentKeepalive: اختیاری؛ فاصله پکت زنده نگه‌داشتن اتصال در [Peer]",
+        cps_random: "رندوم",
+        cps_style_mix: "ترکیبی",
+        cps_invalid: "فرمت نامعتبر (در خروجی قرار نمی‌گیرد):",
+        range_invalid: "بازه نامعتبر (عدد یا a-b، حداکثر 65535):",
+        timer_order_warn: "توجه: بهتر است RejectAfterTime کاملاً بزرگ‌تر از RekeyAfterTime باشد."
       },
       en: {
         section_configuration: "Generate & Output",
@@ -1633,12 +1628,20 @@
         junk_packet_settings: "Junk Packet Settings",
         enable_15: "Enable Amnezia 1.5 (I1-I5)",
         enable_3: "Enable Amnezia 3.0",
-        enable_31: "Enable Amnezia 3.1",
         light_option: "Light",
         heavy_option: "Heavy",
         custom_settings: "Custom",
+        custom_sublabel: "Custom",
         generate_random: "Generate Random Settings",
         amnezia_params: "Amnezia 1.5 Parameters",
+        amnezia15_note_prefix: "For more details, check the Amnezia documentation ",
+        amnezia15_note_link: "here",
+        i1_placeholder: "I1 value (empty = omitted)",
+        i2_placeholder: "I2 value",
+        i3_placeholder: "I3 value",
+        i4_placeholder: "I4 value",
+        i5_placeholder: "I5 value",
+        pk_placeholder: "Optional (e.g. 20-30 or 25)",
         fetching_warp: "Fetching base configuration...",
         warp_fetched: "AmneziaWG config generated successfully!",
         fetch_warp: "Generate AmneziaWG Config",
@@ -1646,28 +1649,34 @@
         nothing_to_copy: "Nothing to copy!",
         select_ip_placeholder: "-- Select Clean Cloudflare IP --",
         loading_ips: "Fetching clean IPs...",
+        ips_not_found: "Could not load IPs (you can enter one manually)",
+        retry_ips: "Retry",
         input_config_label: "Input Config (WireGuard / WARP)",
         input_config_placeholder: "Paste your config here...",
         import_file: "Import Config File",
         clear_input: "Clear",
         invalid_config: "Invalid config (PrivateKey or PublicKey not found)",
+        invalid_endpoint: "Invalid Endpoint format (e.g. 162.159.192.1:2408)",
         imported_ok: "Config imported & converted!",
         nav_generate: "Generate",
         nav_convert: "Converter",
         convert_btn: "Convert Config",
         change_endpoint: "Change config endpoint",
-        awg3_hint: "Works only with clients that support AmneziaWG 3.x; older clients reject the whole config. Each field is a single value (e.g. 30) or a range (e.g. 27-97).",
-        awg31_hint: "Random trailers may be incompatible with a standard WireGuard server (e.g. WARP); if it won't connect, turn it off first.",
         reset_awg: "Reset Amnezia settings",
-        cps_invalid: "Invalid format in:",
-        range_invalid: "Invalid range (number or a-b, max 65535):"
+        help_junk: "Junk packets: meaningless packets sent before the handshake so the connection start has no recognizable pattern.\nJc = number of packets (0-128; 0 disables junk)\nJmin / Jmax = min and max packet size in bytes (max 1280)\nLight: fast and small. Heavy: more and bigger packets, better hiding but a bit slower. Custom: type your own or hit random.",
+        help_15: "1.5 parameters (I1-I5): before the handshake, up to 5 UDP packets with a custom signature (CPS) are sent so traffic looks like QUIC, DNS, SIP, etc.\nI1 is the main signature (a sample of a real protocol); I2-I5 are optional and add entropy. Empty fields are not sent.\nSet 1-2: ready-made signatures. Since everyone shares them they may be easier to fingerprint; random is better.\nFormat: tags back to back with no spaces, e.g. <b 0xc300><r 20><t>",
+        help_cps: "Random: rebuilds I1-I5 from scratch.\nFirst menu (Mixed/Mix): the protocol I1 imitates; Mixed picks one at random.\nSecond menu (number): how many packets, from I1 to I5.",
+        help_3: "Amnezia 3.0: only for clients that support v3; others reject the whole config. Each field is a number or a range (e.g. 27-97); with a range a random value is picked each time.\nContentPaddingAddition: extra random bytes on data packets\nMaxHandshakeAttempts: max handshake retries\nKeepaliveTimeout: time before a keepalive is sent (seconds)\nRejectAfterTime: if no data arrives for this long, a new handshake starts (should be greater than RekeyAfterTime)\nRekeyAfterTime: time before re-handshake\nRekeyTimeout: handshake timeout\nPersistentKeepalive: optional; keepalive interval under [Peer]",
+        cps_random: "Random",
+        cps_style_mix: "Mixed",
+        cps_invalid: "Invalid format (omitted from output):",
+        range_invalid: "Invalid range (number or a-b, max 65535):",
+        timer_order_warn: "Note: RejectAfterTime should be strictly greater than RekeyAfterTime."
       }
     };
 
-    // State
-    let proxyList = [];
     let currentLang = localStorage.getItem("lang") || "fa";
-
+    let ipsLoadFailed = false;
     let baseConfigText = '';
     let baseIsImported = false;
     let importTimer;
@@ -1689,7 +1698,49 @@
       copyBtn: getById('copyBtn')
     };
 
-    // UI helpers
+    const getRandomInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+
+    function fetchWithTimeout(url, timeoutMs = 8000) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      return fetch(url, { signal: controller.signal }).finally(() => clearTimeout(timer));
+    }
+
+    function splitEndpoint(ep) {
+      const trimmed = (ep || '').trim();
+      const lastColon = trimmed.lastIndexOf(':');
+      if (lastColon === -1) {
+        throw new Error('Invalid endpoint');
+      }
+      const closeBracket = trimmed.lastIndexOf(']');
+      if (closeBracket !== -1 && lastColon < closeBracket) {
+        throw new Error('Invalid endpoint');
+      }
+      const server = trimmed.slice(0, lastColon).trim();
+      const portStr = trimmed.slice(lastColon + 1).trim();
+      if (!/^\d{1,5}$/.test(portStr)) {
+        throw new Error('Invalid endpoint');
+      }
+      const port = parseInt(portStr, 10);
+      if (!server || port < 1 || port > 65535) {
+        throw new Error('Invalid endpoint');
+      }
+      return { server, port };
+    }
+
+    function scheduleLiveRender() {
+      clearTimeout(liveTimer);
+      liveTimer = setTimeout(renderConfig, 120);
+    }
+
+    function scheduleAwgSave() {
+      clearTimeout(awgSaveTimer);
+      awgSaveTimer = setTimeout(() => {
+        saveAwgSettings();
+        refreshAwgValidation();
+      }, 150);
+    }
+
     function toggleDownloadPopup() {
       const modal = getById('downloadModal');
       modal.classList.toggle('open');
@@ -1758,7 +1809,7 @@
         border: `1px solid ${currentStyle.border}`,
         boxShadow: currentStyle.shadow,
         borderRadius: '4px',
-        fontFamily: "'Share Tech Mono', monospace"
+        fontFamily: currentLang === 'fa' ? '"Vazirmatn", sans-serif' : "'Share Tech Mono', monospace"
       });
 
       document.body.appendChild(notification);
@@ -1775,18 +1826,52 @@
       }, 3000);
     }
 
-    const getRandomInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+    function renderIPErrorBox() {
+      const box = getById('endpoint_list_box');
+      if (!box) return;
+      box.innerHTML = '';
 
-      // Endpoint IP list
-      async function fetchEndpointIPs() {
-        const genBtn = getById('main_gen_btn');
-        if (genBtn) genBtn.disabled = true;
+      const wrap = document.createElement('div');
+      wrap.className = 'endpoint-error-box';
 
+      const msg = document.createElement('span');
+      msg.textContent = LANG_PACKS[currentLang].ips_not_found;
+
+      const retryBtn = document.createElement('button');
+      retryBtn.type = 'button';
+      retryBtn.className = 'modern-secondary-btn endpoint-retry-btn';
+      retryBtn.textContent = LANG_PACKS[currentLang].retry_ips;
+      retryBtn.onclick = () => fetchEndpointIPs();
+
+      wrap.appendChild(msg);
+      wrap.appendChild(retryBtn);
+      box.appendChild(wrap);
+    }
+
+    async function fetchEndpointIPs() {
+      const genBtn = getById('main_gen_btn');
+      const box = getById('endpoint_list_box');
+      ipsLoadFailed = false;
+
+      if (box) {
+        box.innerHTML = '';
+        const loading = document.createElement('div');
+        loading.style.cssText = 'padding: 1rem; text-align: center; color: var(--text-muted); font-size: 0.8rem;';
+        loading.setAttribute('data-i18n', 'loading_ips');
+        loading.textContent = LANG_PACKS[currentLang].loading_ips;
+        box.appendChild(loading);
+      }
+
+      const sources = [
+        'IP.txt',
+        'https://raw.githubusercontent.com/DarknessShade/Amnezia-VPN-Config/main/IP.txt'
+      ];
+
+      for (const src of sources) {
         try {
-          const response = await fetch('IP.txt');
-          if (!response.ok) throw new Error();
+          const response = await fetchWithTimeout(src, 7000);
+          if (!response.ok) continue;
           const text = await response.text();
-
           const ips = text
             .split('\n')
             .map(ip => ip.trim())
@@ -1797,43 +1882,26 @@
             return;
           }
         } catch (err) {
-          console.warn('Could not load dynamic IPs locally, trying fallback...');
-
-          try {
-            const fallbackResponse = await fetch(
-              'https://raw.githubusercontent.com/DarknessShade/Amnezia-VPN-Config/main/IP.txt',
-            );
-            if (!fallbackResponse.ok) throw new Error();
-            const text = await fallbackResponse.text();
-            const ips = text
-              .split('\n')
-              .map(ip => ip.trim())
-              .filter(ip => ip.length > 0 && !ip.startsWith('#'));
-
-            if (ips.length > 0) {
-              populateIPBox(ips);
-              return;
-            }
-          } catch (fallbackErr) {
-            console.error('All IP fetch attempts failed.', fallbackErr);
-          }
-
-          getById('endpoint_list_box').innerHTML = `
-            <div style="padding: 1rem; text-align: center; color: var(--danger); font-size: 0.8rem; font-weight: bold;">
-                ${currentLang === 'fa' ? 'صفحه رو بروزرسانی کنید، آی‌پی یافت نشد' : 'IP not found, please refresh the page'}
-            </div>
-        `;
-          showNotification(
-            currentLang === 'fa'
-              ? 'صفحه رو بروزرسانی کنید، آی‌پی یافت نشد'
-              : 'IP not found, please refresh the page',
-            'error',
-          );
+          console.warn(`Failed to fetch IPs from ${src}:`, err);
         }
-      } 
+      }
+
+      ipsLoadFailed = true;
+      renderIPErrorBox();
+
+      const epInput = getById('custom_endpoint');
+      if (epInput && !epInput.value.trim()) {
+        epInput.value = DEFAULT_FALLBACK_ENDPOINT;
+      }
+      if (genBtn) genBtn.disabled = false;
+
+      showNotification(LANG_PACKS[currentLang].ips_not_found, 'error');
+    }
 
     function populateIPBox(ips) {
       const listContainer = getById('endpoint_list_box');
+      const epInput = getById('custom_endpoint');
+      const existingEp = epInput ? epInput.value.trim() : '';
       listContainer.innerHTML = '';
       
       ips.forEach((ip, index) => {
@@ -1841,15 +1909,16 @@
         item.className = 'endpoint-item';
         item.setAttribute('data-ip', ip);
         
-        if (index === 0 && !baseIsImported) {
-            item.classList.add('selected');
-            getById('custom_endpoint').value = ip;
+        if ((existingEp && existingEp === ip) || (!existingEp && index === 0 && !baseIsImported)) {
+          item.classList.add('selected');
+          if (epInput && !existingEp) epInput.value = ip;
         }
         
         item.onclick = function() {
-            getAllBySelector('.endpoint-item').forEach(el => el.classList.remove('selected'));
-            item.classList.add('selected');
-            getById('custom_endpoint').value = ip;
+          getAllBySelector('.endpoint-item').forEach(el => el.classList.remove('selected'));
+          item.classList.add('selected');
+          if (epInput) epInput.value = ip;
+          scheduleLiveRender();
         };
 
         const ipSpan = document.createElement('span');
@@ -1869,16 +1938,15 @@
       if (genBtn) genBtn.disabled = false;
     }
 
-    // Config generation
     function generateFormattedFileName() {
-        const now = new Date();
-        const year = now.getFullYear();
-        const month = now.getMonth() + 1;
-        const day = now.getDate();
-        const hours = now.getHours();
-        const minutes = String(now.getMinutes()).padStart(2, '0');
-        
-        return `Configwireguard${year}-${month}-${day}_${hours}-${minutes}.conf`;
+      const now = new Date();
+      const year = now.getFullYear();
+      const month = now.getMonth() + 1;
+      const day = now.getDate();
+      const hours = now.getHours();
+      const minutes = String(now.getMinutes()).padStart(2, '0');
+      
+      return `Configwireguard${year}-${month}-${day}_${hours}-${minutes}.conf`;
     }
 
     async function fetchFromAPIs() {
@@ -1893,13 +1961,7 @@
       
       for (const url of shuffled) {
         try {
-          let response;
-          try {
-            response = await fetch(url);
-          } catch (directErr) {
-            response = await fetch('https://api.allorigins.win/raw?url=' + encodeURIComponent(url));
-          }
-          
+          const response = await fetchWithTimeout(url, 9000);
           if (!response.ok) continue;
           const rawText = await response.text();
           
@@ -1912,7 +1974,9 @@
             configText = rawText;
           }
           
-          return { parsedJson, configText };
+          if (configText && configText.includes('PrivateKey')) {
+            return { parsedJson, configText };
+          }
         } catch (e) {
           console.warn(`Failed to fetch from endpoint: ${url}`, e);
         }
@@ -1923,15 +1987,39 @@
     function renderAccountInfo(info) {
       baseAccountInfo = info || null;
       const box = getById('account_info_container');
-      if (!info) { box.classList.add('hidden'); return; }
+      const list = getById('account_details_list');
+      if (!info) {
+        box.classList.add('hidden');
+        list.innerHTML = '';
+        return;
+      }
+
       const createDate = info.created ? new Date(info.created).toLocaleString('en-US') : '-';
-      getById('account_details_list').innerHTML = `
-          <div class="api-info-row"><strong>Account ID:</strong> <span style="font-family: monospace;">${info.account_id || '-'}</span></div>
-          <div class="api-info-row"><strong>Device ID:</strong> <span style="font-family: monospace;">${info.device_id || '-'}</span></div>
-          <div class="api-info-row"><strong>Type:</strong> ${info.account_type || '-'}</div>
-          <div class="api-info-row"><strong>License:</strong> <span style="font-family: monospace;">${info.license || '-'}</span></div>
-          <div class="api-info-row"><strong>Created:</strong> ${createDate}</div>
-      `;
+      const rows = [
+        { label: 'Account ID:', val: info.account_id || '-', mono: true },
+        { label: 'Device ID:', val: info.device_id || '-', mono: true },
+        { label: 'Type:', val: info.account_type || '-', mono: false },
+        { label: 'License:', val: info.license || '-', mono: true },
+        { label: 'Created:', val: createDate, mono: false }
+      ];
+
+      list.innerHTML = '';
+      rows.forEach(({ label, val, mono }) => {
+        const row = document.createElement('div');
+        row.className = 'api-info-row';
+
+        const strong = document.createElement('strong');
+        strong.textContent = label + ' ';
+        row.appendChild(strong);
+
+        const span = document.createElement('span');
+        if (mono) span.style.fontFamily = 'monospace';
+        span.textContent = String(val);
+        row.appendChild(span);
+
+        list.appendChild(row);
+      });
+
       box.classList.remove('hidden');
     }
 
@@ -1939,11 +2027,13 @@
       if (!baseConfigText) return false;
       try {
         const wg = parseWGConfig(baseConfigText);
-        if (!wg.peers.length) throw new Error('No peer');
+        if (!wg.peers.length || !wg.interface.privatekey || !wg.peers[0].publickey) {
+          throw new Error('Invalid config');
+        }
 
         const keepServer = (o) => {
           const kept = {};
-          SERVER_KEYS.forEach(k => { if (o && o[k]) kept[k] = o[k]; });
+          SERVER_KEYS.forEach(k => { if (o && o[k] !== undefined && o[k] !== '') kept[k] = o[k]; });
           return kept;
         };
         wg.interface.amneziaOptions = keepServer(wg.interface.amneziaOptions);
@@ -1952,21 +2042,27 @@
 
         const ep = getById('custom_endpoint').value.trim();
         const change = currentTab !== 'conv' || getById('changeEndpoint').checked;
-        if (ep && (change || !wg.peers[0].endpoint)) wg.peers[0].endpoint = ep;
+        if (ep && (change || !wg.peers[0].endpoint)) {
+          wg.peers[0].endpoint = ep;
+        } else if (!wg.peers[0].endpoint) {
+          wg.peers[0].endpoint = DEFAULT_FALLBACK_ENDPOINT;
+        }
 
         const proxy = convertToProxy(wg, 'WARP_AmneziaWG');
-        proxy.mtu = parseInt(getById('custom_mtu').value) || 1280;
+        const customMtu = parseInt(getById('custom_mtu').value, 10);
+        proxy.mtu = (!Number.isNaN(customMtu) && customMtu >= 576 && customMtu <= 1500) ? customMtu : 1280;
 
         const out = generateSingleAWGConfig(proxy);
         elements.yamlOutput.value = out;
         elements.yamlOutput.classList.add('expanded');
         showButtons();
-        elements.downloadBtn.onclick = () => downloadYAML(elements.yamlOutput.value, generateFormattedFileName());
+        elements.downloadBtn.onclick = () => downloadConfig(elements.yamlOutput.value, generateFormattedFileName());
         elements.copyBtn.onclick = () => copyToClipboard(elements.yamlOutput.value);
         return true;
       } catch (e) {
         console.error(e);
-        showNotification(LANG_PACKS[currentLang]['invalid_config'], 'error');
+        const msgKey = e.message === 'Invalid endpoint' ? 'invalid_endpoint' : 'invalid_config';
+        showNotification(LANG_PACKS[currentLang][msgKey], 'error');
         return false;
       }
     }
@@ -1994,7 +2090,7 @@
         getById('custom_endpoint').value = importedEndpoint;
       }
       if (wg.interface.mtu) {
-        getById('custom_mtu').value = parseInt(wg.interface.mtu) || '';
+        getById('custom_mtu').value = parseInt(wg.interface.mtu, 10) || '';
       }
 
       renderAccountInfo(null);
@@ -2050,11 +2146,19 @@
                 <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
             </svg>
         `;
-        genTextSpan.textContent = LANG_PACKS[currentLang]['fetch_warp'];
+        const btnKey = currentTab === 'conv' ? 'convert_btn' : 'fetch_warp';
+        genTextSpan.setAttribute('data-i18n', btnKey);
+        genTextSpan.textContent = LANG_PACKS[currentLang][btnKey];
       }
     }
 
-    // Config parsing & output
+    function parseNumInput(id, def) {
+      const raw = (getById(id)?.value || '').trim();
+      if (raw === '') return def;
+      const n = parseInt(raw, 10);
+      return Number.isNaN(n) ? def : n;
+    }
+
     function generateAmneziaDefaults() {
       const selectedOption = getBySelector('input[name="junk"]:checked')?.id;
       
@@ -2062,17 +2166,22 @@
         junk1: { jc: 3, jmin: 1, jmax: 3 },
         junk2: { jc: 5, jmin: 10, jmax: 40 },
         junk3: {
-          jc: parseInt(getById('jc1').value) || 3,
-          jmin: parseInt(getById('jmin1').value) || 1,
-          jmax: parseInt(getById('jmax1').value) || 3
+          jc: parseNumInput('jc1', 3),
+          jmin: parseNumInput('jmin1', 1),
+          jmax: parseNumInput('jmax1', 3)
         }
       };
 
-      const config = configs[selectedOption] || configs.junk3;
+      const config = { ...(configs[selectedOption] || configs.junk3) };
 
-      config.jc = Math.min(Math.max(config.jc, 1), 128);
-      config.jmin = Math.min(Math.max(config.jmin, 1), 1279);
-      config.jmax = Math.min(Math.max(config.jmax, config.jmin + 1), 1280);
+      config.jc = Math.min(Math.max(config.jc, 0), 128);
+      if (config.jc === 0) {
+        config.jmin = 0;
+        config.jmax = 0;
+      } else {
+        config.jmin = Math.min(Math.max(config.jmin, 1), 1279);
+        config.jmax = Math.min(Math.max(config.jmax, config.jmin + 1), 1280);
+      }
 
       const result = {
         ...config,
@@ -2086,11 +2195,12 @@
 
       const isVersion15Enabled = getById('enableAmnezia15')?.checked;
       if (isVersion15Enabled) {
-        result.i1 = getById('i1_1')?.value || '<b 0xc70000000108ce1bf31eec7d93360000449e227e4596ed7f75c4d35ce31880b4133107c822c6355b51f0d7c1bba96d5c210a48aca01885fed0871cfc37d59137d73b506dc013bb4a13c060ca5b04b7ae215af71e37d6e8ff1db235f9fe0c25cb8b492471054a7c8d0d6077d430d07f6e87a8699287f6e69f54263c7334a8e144a29851429bf2e350e519445172d36953e96085110ce1fb641e5efad42c0feb4711ece959b72cc4d6f3c1e83251adb572b921534f6ac4b10927167f41fe50040a75acef62f45bded67c0b45b9d655ce374589cad6f568b8475b2e8921ff98628f86ff2eb5bcce6f3ddb7dc89e37c5b5e78ddc8d93a58896e530b5f9f1448ab3b7a1d1f24a63bf981634f6183a21af310ffa52e9ddf5521561760288669de01a5f2f1a4f922e68d0592026bbe4329b654d4f5d6ace4f6a23b8560b720a5350691c0037b10acfac9726add44e7d3e880ee6f3b0d6429ff33655c297fee786bb5ac032e48d2062cd45e305e6d8d8b82bfbf0fdbc5ec09943d1ad02b0b5868ac4b24bb10255196be883562c35a713002014016b8cc5224768b3d330016cf8ed9300fe6bf39b4b19b3667cddc6e7c7ebe4437a58862606a2a66bd4184b09ab9d2cd3d3faed4d2ab71dd821422a9540c4c5fa2a9b2e6693d411a22854a8e541ed930796521f03a54254074bc4c5bca152a1723260e7d70a24d49720acc544b41359cfc252385bda7de7d05878ac0ea0343c77715e145160e6562161dfe2024846dfda3ce99068817a2418e66e4f37dea40a21251c8a034f83145071d93baadf050ca0f95dc9ce2338fb082d64fbc8faba905cec66e65c0e1f9b003c32c943381282d4ab09bef9b6813ff3ff5118623d2617867e25f0601df583c3ac51bc6303f79e68d8f8de4b8363ec9c7728b3ec5fcd5274edfca2a42f2727aa223c557afb33f5bea4f64aeb252c0150ed734d4d8eccb257824e8e090f65029a3a042a51e5cc8767408ae07d55da8507e4d009ae72c47ddb138df3cab6cc023df2532f88fb5a4c4bd917fafde0f3134be09231c389c70bc55cb95a779615e8e0a76a2b4d943aabfde0e394c985c0cb0376930f92c5b6998ef49ff4a13652b787503f55c4e3d8eebd6e1bc6db3a6d405d8405bd7a8db7cefc64d16e0d105a468f3d33d29e5744a24c4ac43ce0eb1bf6b559aed520b91108cda2de6e2c4f14bc4f4dc58712580e07d217c8cca1aaf7ac04bab3e7b1008b966f1ed4fba3fd93a0a9d3a27127e7aa587fbcc60d548300146bdc126982a58ff5342fc41a43f83a3d2722a26645bc961894e339b953e78ab395ff2fb854247ad06d446cc2944a1aefb90573115dc198f5c1efbc22bc6d7a74e41e666a643d5f85f57fde81b87ceff95353d22ae8bab11684180dd142642894d8dc34e402f802c2fd4a73508ca99124e428d67437c871dd96e506ffc39c0fc401f666b437adca41fd563cbcfd0fa22fbbf8112979c4e677fb533d981745cceed0fe96da6cc0593c430bbb71bcbf924f70b4547b0bb4d41c94a09a9ef1147935a5c75bb2f721fbd24ea6a9f5c9331187490ffa6d4e34e6bb30c2c54a0344724f01088fb2751a486f425362741664efb287bce66c4a544c96fa8b124d3c6b9eaca170c0b530799a6e878a57f402eb0016cf2689d55c76b2a91285e2273763f3afc5bc9398273f5338a06d>';
-        result.i2 = getById('i2_1')?.value || '';
-        result.i3 = getById('i3_1')?.value || '';
-        result.i4 = getById('i4_1')?.value || '';
-        result.i5 = getById('i5_1')?.value || '';
+        AMNEZIA15_KEYS.forEach((key, idx) => {
+          const val = (getById(`i${idx + 1}_1`)?.value || '').trim();
+          if (val && validateCPS(val)) {
+            result[key] = val;
+          }
+        });
       }
 
       if (getById('enableAmnezia3')?.checked) {
@@ -2103,13 +2213,13 @@
           RekeyAfterTime: r('awg3_rkat', '116-131'),
           RekeyTimeout: r('awg3_rt', '6-9')
         };
-      }
-
-      if (getById('enableAmnezia31')?.checked) {
-        result.awg31 = {
-          randomTrailers: !!getById('awg31_trailers')?.checked,
-          disableCookies: !!getById('awg31_cookies')?.checked
-        };
+        const pkRaw = (getById('awg3_pk')?.value || '').trim();
+        if (pkRaw) {
+          const pkParsed = normRange(pkRaw, '');
+          if (pkParsed.ok && pkParsed.value && pkParsed.value !== '0') {
+            result.awg3Keepalive = pkParsed.value;
+          }
+        }
       }
 
       return result;
@@ -2122,31 +2232,35 @@
       };
       let currentSection = null;
 
-      const lines = text.split('\n');
+      const lines = text.split(/\r?\n/);
       
-      for (const line of lines) {
-        const trimmedLine = line.trim();
-        if (!trimmedLine) continue;
+      for (const rawLine of lines) {
+        const noComment = rawLine.replace(/#.*$/, '').trim();
+        if (!noComment || noComment.startsWith(';')) continue;
 
-        if (trimmedLine.startsWith('[') && trimmedLine.endsWith(']')) {
-          currentSection = trimmedLine.slice(1, -1).toLowerCase();
+        if (noComment.startsWith('[') && noComment.endsWith(']')) {
+          currentSection = noComment.slice(1, -1).trim().toLowerCase();
           if (currentSection === 'peer') {
             config.peers.push({ amneziaOptions: {} });
           }
           continue;
         }
 
-        const equalIndex = trimmedLine.indexOf('=');
+        const equalIndex = noComment.indexOf('=');
         if (equalIndex === -1) continue;
 
-        const key = trimmedLine.slice(0, equalIndex).trim().toLowerCase();
-        const value = trimmedLine.slice(equalIndex + 1).trim();
+        const key = noComment.slice(0, equalIndex).trim().toLowerCase();
+        const value = noComment.slice(equalIndex + 1).trim();
+        if (!key || !value) continue;
 
         if (currentSection === 'interface') {
-          const target = [...AMNEZIA_KEYS, ...AMNEZIA15_KEYS].includes(key) 
-            ? config.interface.amneziaOptions 
-            : config.interface;
-          target[key] = value;
+          if ([...AMNEZIA_KEYS, ...AMNEZIA15_KEYS].includes(key)) {
+            config.interface.amneziaOptions[key] = value;
+          } else if ((key === 'address' || key === 'dns') && config.interface[key]) {
+            config.interface[key] += ', ' + value;
+          } else {
+            config.interface[key] = value;
+          }
         } else if (currentSection === 'peer' && config.peers.length > 0) {
           const peer = config.peers[config.peers.length - 1];
           
@@ -2154,6 +2268,8 @@
             peer.amneziaOptions[key] = value;
           } else if (key === 'presharedkey') {
             peer.presharedKey = value;
+          } else if (key === 'allowedips' && peer[key]) {
+            peer[key] += ', ' + value;
           } else {
             peer[key] = value;
           }
@@ -2168,35 +2284,38 @@
       const peerData = peers[0];
       
       if (!peerData?.endpoint) {
-        throw new Error('Missing peer endpoint');
+        throw new Error('Invalid endpoint');
       }
 
-      const [server, port] = peerData.endpoint.split(':');
-      const dnsList = interfaceData.dns ? interfaceData.dns.split(',').map(d => d.trim()) : [];
+      const { server, port } = splitEndpoint(peerData.endpoint);
+      const dnsList = interfaceData.dns ? interfaceData.dns.split(',').map(d => d.trim()).filter(Boolean) : [];
       
-      let options = generateAmneziaDefaults();
+      const options = generateAmneziaDefaults();
       for (const key of AMNEZIA15_KEYS) {
         if (interfaceData.amneziaOptions[key] || peerData.amneziaOptions[key]) {
           options[key] = interfaceData.amneziaOptions[key] || peerData.amneziaOptions[key];
         }
       }
       for (const key of AMNEZIA_KEYS) {
-        if (interfaceData.amneziaOptions[key] || peerData.amneziaOptions[key]) {
-          options[key] = interfaceData.amneziaOptions[key] || peerData.amneziaOptions[key];
+        if (interfaceData.amneziaOptions[key] !== undefined || peerData.amneziaOptions[key] !== undefined) {
+          options[key] = interfaceData.amneziaOptions[key] ?? peerData.amneziaOptions[key];
         }
       }
+
+      const persistentKeepalive = options.awg3Keepalive || peerData.persistentkeepalive || '';
 
       return {
         name: peerData.name || fileName,
         originalName: peerData.name || fileName,
         type: "wireguard",
         server,
-        port: parseInt(port),
-        ip: interfaceData.address,
+        port,
+        ip: interfaceData.address || '',
         private_key: interfaceData.privatekey,
         public_key: peerData.publickey,
         preshared_key: peerData.presharedKey,
-        allowed_ips: peerData.allowedips.split(',').map(ip => `'${ip.trim()}'`),
+        persistent_keepalive: persistentKeepalive,
+        allowed_ips: peerData.allowedips.split(',').map(ip => ip.trim()).filter(Boolean),
         udp: true,
         mtu: 1280,
         remote_dns_resolve: true,
@@ -2211,9 +2330,12 @@
       const configLines = [
         awgHeaderComment(options),
         `[Interface]`,
-        `PrivateKey = ${proxy.private_key}`,
-        `Address = ${proxy.ip}`
+        `PrivateKey = ${proxy.private_key}`
       ];
+
+      if (proxy.ip) {
+        configLines.push(`Address = ${proxy.ip}`);
+      }
 
       if (proxy.dns?.length > 0) {
         configLines.push(`DNS = ${proxy.dns.join(', ')}`);
@@ -2222,16 +2344,16 @@
       configLines.push(`MTU = ${proxy.mtu}`);
 
       configLines.push(
-        `Jc = ${options.jc || 3}`,
-        `Jmin = ${options.jmin || 1}`,
-        `Jmax = ${options.jmax || 3}`,
-        `S1 = ${options.s1 || 0}`,
-        `S2 = ${options.s2 || 0}`,
-        ...((options.s3 || options.s4) ? [`S3 = ${options.s3 || 0}`, `S4 = ${options.s4 || 0}`] : []),
-        `H1 = ${options.h1 || 1}`,
-        `H2 = ${options.h2 || 2}`,
-        `H3 = ${options.h3 || 3}`,
-        `H4 = ${options.h4 || 4}`,
+        `Jc = ${options.jc ?? 3}`,
+        `Jmin = ${options.jmin ?? 1}`,
+        `Jmax = ${options.jmax ?? 3}`,
+        `S1 = ${options.s1 ?? 0}`,
+        `S2 = ${options.s2 ?? 0}`,
+        ...((options.s3 !== undefined || options.s4 !== undefined) ? [`S3 = ${options.s3 ?? 0}`, `S4 = ${options.s4 ?? 0}`] : []),
+        `H1 = ${options.h1 ?? 1}`,
+        `H2 = ${options.h2 ?? 2}`,
+        `H3 = ${options.h3 ?? 3}`,
+        `H4 = ${options.h4 ?? 4}`,
         ...(options.headerprotectionkey ? [`HeaderProtectionKey = ${options.headerprotectionkey}`] : [])
       );
 
@@ -2246,9 +2368,12 @@
           configLines.push(`${k} = ${val}`);
         }
       }
-      if (options.awg31) {
-        if (options.awg31.randomTrailers) configLines.push(`RandomTrailers = on`);
-        if (options.awg31.disableCookies) configLines.push(`DisableCookies = on`);
+
+      if (options.randomtrailers) {
+        configLines.push(`RandomTrailers = ${options.randomtrailers}`);
+      }
+      if (options.disablecookies) {
+        configLines.push(`DisableCookies = ${options.disablecookies}`);
       }
 
       configLines.push(
@@ -2262,16 +2387,19 @@
       }
 
       configLines.push(
-        `AllowedIPs = ${proxy.allowed_ips.join(', ').replace(/'/g, '')}`,
+        `AllowedIPs = ${proxy.allowed_ips.join(', ')}`,
         `Endpoint = ${proxy.server}:${proxy.port}`
       );
+
+      if (proxy.persistent_keepalive) {
+        configLines.push(`PersistentKeepalive = ${proxy.persistent_keepalive}`);
+      }
 
       return configLines.join('\n');
     }
 
-    // Export
-    function downloadYAML(content, fileName) {
-      const blob = new Blob([content], { type: 'text/yaml; charset=utf-8' });
+    function downloadConfig(content, fileName) {
+      const blob = new Blob([content], { type: 'text/plain; charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.href = url;
@@ -2289,11 +2417,29 @@
         showNotification(LANG_PACKS[currentLang]['nothing_to_copy'], 'error');
         return;
       }
-      navigator.clipboard.writeText(text).then(() => {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showNotification(LANG_PACKS[currentLang]['config_copied'], 'success');
+        }).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
         showNotification(LANG_PACKS[currentLang]['config_copied'], 'success');
-      }).catch(err => {
+      } catch (err) {
         console.error('Failed to copy text: ', err);
-      });
+      }
     }
 
     function showButtons() {
@@ -2301,7 +2447,14 @@
       elements.copyBtn.classList.remove('hidden');
     }
 
-    // Tabs & language
+    function clearOutputPanel() {
+      elements.yamlOutput.value = '';
+      elements.yamlOutput.classList.remove('expanded');
+      elements.downloadBtn.classList.add('hidden');
+      elements.copyBtn.classList.add('hidden');
+      renderAccountInfo(null);
+    }
+
     function updateEndpointMode() {
       const conv = currentTab === 'conv';
       getById('changeEndpointLabel').classList.toggle('hidden', !conv);
@@ -2319,7 +2472,8 @@
       if (tab === currentTab) return;
       tabStore[currentTab] = {
         text: baseConfigText, imp: baseIsImported, info: baseAccountInfo,
-        ep: getById('custom_endpoint').value, mtu: getById('custom_mtu').value
+        ep: getById('custom_endpoint').value, mtu: getById('custom_mtu').value,
+        importedEp: importedEndpoint
       };
       currentTab = tab;
       document.body.classList.toggle('tab-conv', tab === 'conv');
@@ -2331,11 +2485,14 @@
       const key = tab === 'conv' ? 'convert_btn' : 'fetch_warp';
       label.setAttribute('data-i18n', key);
       label.textContent = LANG_PACKS[currentLang][key];
-      if (tab === 'conv') genBtn.disabled = false;
+      if (!genBtn.classList.contains('generating')) {
+        genBtn.disabled = false;
+      }
 
       const st = tabStore[tab] || {};
       baseConfigText = st.text || '';
       baseIsImported = !!st.imp;
+      importedEndpoint = st.importedEp || '';
       if (st.ep !== undefined) {
         getById('custom_endpoint').value = st.ep;
         getById('custom_mtu').value = st.mtu;
@@ -2346,41 +2503,41 @@
       if (baseConfigText) {
         renderConfig();
       } else {
-        elements.yamlOutput.value = '';
-        elements.yamlOutput.classList.remove('expanded');
-        elements.downloadBtn.classList.add('hidden');
-        elements.copyBtn.classList.add('hidden');
+        clearOutputPanel();
       }
     }
 
     function toggleLanguage() {
-        const nextLang = currentLang === 'fa' ? 'en' : 'fa';
-        switchLanguage(nextLang);
+      const nextLang = currentLang === 'fa' ? 'en' : 'fa';
+      switchLanguage(nextLang);
     }
 
     function switchLanguage(lang) {
       currentLang = lang;
       localStorage.setItem("lang", currentLang);
+      document.documentElement.lang = lang;
       
       const toggleBtn = getById('lang-toggle-btn');
       if (toggleBtn) {
-          toggleBtn.textContent = lang === 'fa' ? 'En' : 'Fa';
+        toggleBtn.textContent = lang === 'fa' ? 'En' : 'Fa';
       }
       
       translatePage(lang);
       refreshAwgValidation();
-      fetchEndpointIPs();
+      syncCpsChips();
+      if (ipsLoadFailed) {
+        renderIPErrorBox();
+      }
     }
 
-    // Settings UI
     function setupJunkOptionsTrigger() {
-        const radios = getAllBySelector('input[name="junk"]');
-        radios.forEach(radio => {
-            radio.addEventListener('change', () => {
-                const isCustomSelected = getById('junk3').checked;
-                getById('standard-junk-inputs').classList.toggle('hidden', !isCustomSelected);
-            });
+      const radios = getAllBySelector('input[name="junk"]');
+      radios.forEach(radio => {
+        radio.addEventListener('change', () => {
+          const isCustomSelected = getById('junk3').checked;
+          getById('standard-junk-inputs').classList.toggle('hidden', !isCustomSelected);
         });
+      });
     }
 
     function toggleAmnezia15() {
@@ -2391,27 +2548,6 @@
     function toggleAmnezia3() {
       const on = !!getById('enableAmnezia3')?.checked;
       getById('amnezia3-inputs')?.classList.toggle('hidden', !on);
-      // 3.1 builds on 3.0, so turning 3.0 off also turns 3.1 off
-      if (!on) {
-        const a31 = getById('enableAmnezia31');
-        if (a31 && a31.checked) {
-          a31.checked = false;
-          toggleAmnezia31();
-        }
-      }
-    }
-
-    function toggleAmnezia31() {
-      const is31 = !!getById('enableAmnezia31')?.checked;
-      getById('amnezia31-inputs')?.classList.toggle('hidden', !is31);
-      // Amnezia 3.1 builds on 3, so turning 3.1 on also turns 3 on
-      if (is31) {
-        const a3 = getById('enableAmnezia3');
-        if (a3 && !a3.checked) {
-          a3.checked = true;
-          toggleAmnezia3();
-        }
-      }
     }
 
     function applyAmneziaSet(n) {
@@ -2422,9 +2558,7 @@
         const el = getById(`i${idx + 1}_1`);
         if (el) el.value = set[key] || '';
       });
-      getAllBySelector('.amnezia-set-btn').forEach(btn => {
-        btn.style.outline = btn.dataset.set === String(n) ? '2px solid var(--accent-pub)' : 'none';
-      });
+      highlightAwgSet(currentAwgSet);
     }
 
     function randomizeAwg3() {
@@ -2436,25 +2570,27 @@
       getById('awg3_cpa').value = range(20, 120);
       getById('awg3_mha').value = range(15, 30);
       getById('awg3_kt').value = range(8, 18);
-      getById('awg3_rat').value = range(160, 200);
       getById('awg3_rkat').value = range(110, 135);
+      getById('awg3_rat').value = range(160, 200);
       getById('awg3_rt').value = range(5, 10);
+      scheduleAwgSave();
+      scheduleLiveRender();
     }
 
-
-    // ===== Validation helpers =====
     function normRange(raw, def) {
       const s = (raw || '').trim();
-      if (!s) return { value: def, ok: true };
+      if (!s) {
+        if (!def) return { value: '', ok: true, min: 0, max: 0 };
+        return normRange(def, '');
+      }
       const m = s.match(/^(\d{1,5})(?:\s*-\s*(\d{1,5}))?$/);
-      if (!m) return { value: def, ok: false };
+      if (!m) return { value: def, ok: false, min: 0, max: 0 };
       const a = parseInt(m[1], 10);
       const b = m[2] !== undefined ? parseInt(m[2], 10) : a;
-      if (a > 65535 || b > 65535 || a > b) return { value: def, ok: false };
-      return { value: a === b ? `${a}` : `${a}-${b}`, ok: true };
+      if (a > 65535 || b > 65535 || a > b) return { value: def, ok: false, min: 0, max: 0 };
+      return { value: a === b ? `${a}` : `${a}-${b}`, ok: true, min: a, max: b };
     }
 
-    // CPS syntax: <b 0xHEX> <r N> <rc N> <rd N> <t>  (N <= 1000, one <t> per packet)
     function validateCPS(str) {
       const s = (str || '').trim();
       if (!s) return true;
@@ -2491,31 +2627,146 @@
       if (cw) cw.textContent = badCps.length ? `${dict.cps_invalid} ${badCps.join(', ')}` : '';
 
       const badRange = [];
-      [['awg3_cpa', 'ContentPaddingAddition'], ['awg3_mha', 'MaxHandshakeAttempts'], ['awg3_kt', 'KeepaliveTimeout'],
-       ['awg3_rat', 'RejectAfterTime'], ['awg3_rkat', 'RekeyAfterTime'], ['awg3_rt', 'RekeyTimeout']].forEach(([id, name]) => {
+      const rangeFields = [
+        ['awg3_cpa', 'ContentPaddingAddition', '27-97'],
+        ['awg3_mha', 'MaxHandshakeAttempts', '18-26'],
+        ['awg3_kt', 'KeepaliveTimeout', '9-16'],
+        ['awg3_rat', 'RejectAfterTime', '171-196'],
+        ['awg3_rkat', 'RekeyAfterTime', '116-131'],
+        ['awg3_rt', 'RekeyTimeout', '6-9'],
+        ['awg3_pk', 'PersistentKeepalive', '']
+      ];
+      const parsed = {};
+      rangeFields.forEach(([id, name, def]) => {
         const el = getById(id);
         if (!el) return;
-        const ok = normRange(el.value, '0').ok;
-        el.classList.toggle('input-invalid', !ok);
-        if (!ok) badRange.push(name);
+        const res = normRange(el.value, def);
+        parsed[id] = res;
+        el.classList.toggle('input-invalid', !res.ok);
+        if (!res.ok) badRange.push(name);
       });
+
+      const warnings = [];
+      if (badRange.length) {
+        warnings.push(`${dict.range_invalid} ${badRange.join(', ')}`);
+      }
+      if (parsed.awg3_rat?.ok && parsed.awg3_rkat?.ok && parsed.awg3_rat.min <= parsed.awg3_rkat.max) {
+        warnings.push(dict.timer_order_warn);
+      }
+
       const rw = getById('awg3-warn');
-      if (rw) rw.textContent = badRange.length ? `${dict.range_invalid} ${badRange.join(', ')}` : '';
+      if (rw) rw.textContent = warnings.join(' | ');
     }
 
     function awgHeaderComment(options) {
       let ver = '';
-      if (options.awg31) ver = '3.1';
-      else if (options.awg3) ver = '3.0';
-      else if (options.i1) ver = '1.5';
+      const has31 = (options.randomtrailers && options.randomtrailers.toLowerCase() !== 'off')
+                 || (options.disablecookies && options.disablecookies.toLowerCase() !== 'off');
+      const has20 = options.s3 !== undefined || options.s4 !== undefined
+                 || [options.h1, options.h2, options.h3, options.h4].some(h => typeof h === 'string' && h.includes('-'));
+      const has15 = AMNEZIA15_KEYS.some(k => !!options[k]);
+
+      if (has31) ver = '3.1';
+      else if (options.awg3 || options.headerprotectionkey) ver = '3.0';
+      else if (has20) ver = '2.0';
+      else if (has15) ver = '1.5';
       return '# Generated AmneziaWG Config' + (ver ? ` (needs an AmneziaWG client supporting v${ver}+)` : '');
     }
 
-    // ===== Persistence =====
+    const CPS_IDS = ['i1_1', 'i2_1', 'i3_1', 'i4_1', 'i5_1'];
+
+    function cpsBuild(parts) {
+      const toHex = (s) => Array.from(new TextEncoder().encode(s)).map(b => b.toString(16).padStart(2, '0')).join('');
+      let out = '', buf = '';
+      const flush = () => { if (buf) { out += `<b 0x${toHex(buf)}>`; buf = ''; } };
+      parts.forEach(p => {
+        if (typeof p === 'string') { buf += p; } else { flush(); out += `<${p[0]} ${p[1]}>`; }
+      });
+      flush();
+      return out;
+    }
+
+    const cpsPick = (arr) => arr[getRandomInt(0, arr.length - 1)];
+    const cpsHex = (n) => Array.from({ length: n }, () => getRandomInt(0, 255).toString(16).padStart(2, '0')).join('');
+    const CPS_DOMAINS = ['google.com', 'apple.com', 'microsoft.com', 'cloudflare.com', 'amazon.com', 'youtube.com', 'wikipedia.org', 'mozilla.org', 'github.com', 'bing.com'];
+
+    function cpsQuic() {
+      const first = (0xc0 | getRandomInt(0, 15)).toString(16).padStart(2, '0');
+      const total = getRandomInt(1000, 1180);
+      const len = (0x4000 | total).toString(16).padStart(4, '0');
+      let s = `<b 0x${first}0000000108><r 8><b 0x0000${len}>`;
+      let left = total;
+      while (left > 0) { const c = Math.min(1000, left); s += `<r ${c}>`; left -= c; }
+      return s;
+    }
+
+    function cpsDns() {
+      const toHex = (s) => Array.from(new TextEncoder().encode(s)).map(b => b.toString(16).padStart(2, '0')).join('');
+      const n = getRandomInt(6, 12);
+      const name = cpsPick(CPS_DOMAINS).split('.').map(l => l.length.toString(16).padStart(2, '0') + toHex(l)).join('');
+      const qtype = cpsPick(['0001', '001c']);
+      return `<r 2><b 0x01000001000000000000${n.toString(16).padStart(2, '0')}><rc ${n}><b 0x${name}00${qtype}0001>`;
+    }
+
+    function cpsSip() {
+      return cpsBuild([
+        'INVITE sip:', ['rc', getRandomInt(5, 10)], '@' + cpsPick(CPS_DOMAINS) + ' SIP/2.0\r\nVia: SIP/2.0/UDP ',
+        ['rd', 3], '.', ['rd', 3], '.', ['rd', 2], '.', ['rd', 3], ';branch=z9hG4bK', ['rc', 10],
+        '\r\nMax-Forwards: 70\r\nCSeq: ', ['rd', 6], ' INVITE\r\nContent-Length: 0\r\n\r\n'
+      ]);
+    }
+
+    function cpsEntropy() {
+      return cpsPick([
+        () => `<r ${getRandomInt(20, 200)}>`,
+        () => `<t><r ${getRandomInt(16, 120)}>`,
+        () => `<rc ${getRandomInt(8, 64)}><rd ${getRandomInt(4, 16)}>`,
+        () => `<b 0x${cpsHex(getRandomInt(2, 6))}><r ${getRandomInt(30, 300)}>`
+      ])();
+    }
+
+    function randomizeCps() {
+      const style = getById('cpsStyle')?.value || 'mix';
+      const count = parseInt(getById('cpsCount')?.value, 10) || 3;
+      const gens = { quic: cpsQuic, dns: cpsDns, sip: cpsSip };
+      const main = style === 'mix' ? cpsPick([cpsQuic, cpsDns, cpsSip]) : gens[style];
+      CPS_IDS.forEach((id, idx) => {
+        const el = getById(id);
+        if (el) el.value = idx === 0 ? main() : (idx < count ? cpsEntropy() : '');
+      });
+      currentAwgSet = 0;
+      highlightAwgSet(0);
+      scheduleAwgSave();
+      scheduleLiveRender();
+    }
+
+    function syncCpsChips() {
+      const st = getById('cpsStyle')?.value || 'mix';
+      const ct = getById('cpsCount')?.value || '3';
+      getAllBySelector('[data-cps-style]').forEach(c => c.classList.toggle('active', c.dataset.cpsStyle === st));
+      getAllBySelector('[data-cps-count]').forEach(c => c.classList.toggle('active', c.dataset.cpsCount === ct));
+      const names = { mix: (LANG_PACKS[currentLang] || {}).cps_style_mix || 'Mix', quic: 'QUIC', dns: 'DNS', sip: 'SIP' };
+      const b = getById('cpsStyleBtn');
+      if (b) b.textContent = `${names[st] || st} ▾`;
+      const cb = getById('cpsCountBtn');
+      if (cb) cb.textContent = `${ct} ▾`;
+    }
+
+    function closeCpsPops() {
+      ['cpsStylePop', 'cpsCountPop'].forEach(p => getById(p)?.classList.add('hidden'));
+    }
+
+    function toggleCpsPop(id) {
+      ['cpsStylePop', 'cpsCountPop'].forEach(p => {
+        const el = getById(p);
+        if (el) el.classList.toggle('hidden', p !== id || !el.classList.contains('hidden'));
+      });
+    }
+
     const AWG_STORE_KEY = 'awgSettings';
-    const AWG_FIELD_IDS = ['jc1', 'jmin1', 'jmax1', 'i1_1', 'i2_1', 'i3_1', 'i4_1', 'i5_1',
-      'awg3_cpa', 'awg3_mha', 'awg3_kt', 'awg3_rat', 'awg3_rkat', 'awg3_rt'];
-    const AWG_CHECK_IDS = ['enableAmnezia15', 'enableAmnezia3', 'enableAmnezia31', 'awg31_trailers', 'awg31_cookies'];
+    const AWG_FIELD_IDS = ['cpsStyle', 'cpsCount', 'jc1', 'jmin1', 'jmax1', 'i1_1', 'i2_1', 'i3_1', 'i4_1', 'i5_1',
+      'awg3_cpa', 'awg3_mha', 'awg3_kt', 'awg3_rat', 'awg3_rkat', 'awg3_rt', 'awg3_pk'];
+    const AWG_CHECK_IDS = ['enableAmnezia15', 'enableAmnezia3'];
 
     function highlightAwgSet(n) {
       getAllBySelector('.amnezia-set-btn').forEach(btn => {
@@ -2544,8 +2795,7 @@
         if (radio) radio.checked = true;
         getById('standard-junk-inputs')?.classList.toggle('hidden', s.junk !== 'junk3');
         getById('amnezia3-inputs')?.classList.toggle('hidden', !getById('enableAmnezia3')?.checked);
-        getById('amnezia31-inputs')?.classList.toggle('hidden', !getById('enableAmnezia31')?.checked);
-        currentAwgSet = s.set || 1;
+        currentAwgSet = AMNEZIA15_SETS[s.set] ? s.set : 0;
         highlightAwgSet(currentAwgSet);
         return true;
       } catch (e) {
@@ -2558,14 +2808,17 @@
       const j1 = getById('junk1');
       if (j1) j1.checked = true;
       getById('standard-junk-inputs')?.classList.add('hidden');
-      ['jc1', 'jmin1', 'jmax1', 'awg3_cpa', 'awg3_mha', 'awg3_kt', 'awg3_rat', 'awg3_rkat', 'awg3_rt'].forEach(id => {
+      ['jc1', 'jmin1', 'jmax1', 'awg3_cpa', 'awg3_mha', 'awg3_kt', 'awg3_rat', 'awg3_rkat', 'awg3_rt', 'awg3_pk'].forEach(id => {
         const el = getById(id);
         if (el) el.value = '';
       });
-      const defaults = { enableAmnezia15: true, enableAmnezia3: false, enableAmnezia31: false, awg31_trailers: true, awg31_cookies: true };
+      if (getById('cpsStyle')) getById('cpsStyle').value = 'mix';
+      if (getById('cpsCount')) getById('cpsCount').value = '3';
+      syncCpsChips();
+
+      const defaults = { enableAmnezia15: true, enableAmnezia3: false };
       Object.entries(defaults).forEach(([id, v]) => { const el = getById(id); if (el) el.checked = v; });
       getById('amnezia3-inputs')?.classList.add('hidden');
-      getById('amnezia31-inputs')?.classList.add('hidden');
       applyAmneziaSet(1);
       toggleAmnezia15();
       refreshAwgValidation();
@@ -2587,7 +2840,6 @@
       });
     }
 
-    // Init
     document.getElementById('themeToggle').addEventListener('click', () => {
       document.body.classList.toggle('light');
       document.body.classList.toggle('dark');
@@ -2603,18 +2855,31 @@
 
       setupJunkOptionsTrigger();
       switchLanguage(currentLang);
+      fetchEndpointIPs();
       
       getById('enableAmnezia15').addEventListener('change', toggleAmnezia15);
       getById('enableAmnezia3').addEventListener('change', toggleAmnezia3);
-      getById('enableAmnezia31').addEventListener('change', toggleAmnezia31);
       getById('randomAwg3Btn').onclick = randomizeAwg3;
       getAllBySelector('.amnezia-set-btn').forEach(btn => {
-        btn.addEventListener('click', () => applyAmneziaSet(btn.dataset.set));
+        btn.addEventListener('click', () => {
+          applyAmneziaSet(btn.dataset.set);
+          scheduleAwgSave();
+          scheduleLiveRender();
+        });
       });
+
+      getAllBySelector('.cps-input').forEach(el => {
+        el.addEventListener('input', () => {
+          currentAwgSet = 0;
+          highlightAwgSet(0);
+        });
+      });
+
       applyAmneziaSet(1);
       loadAwgSettings();
       toggleAmnezia15();
       refreshAwgValidation();
+      syncCpsChips();
       
       getById('randomJunkBtn').onclick = function() {
         const jc = getRandomInt(1, 128);
@@ -2623,23 +2888,43 @@
         getById('jc1').value = jc;
         getById('jmin1').value = jmin;
         getById('jmax1').value = jmax;
+        scheduleAwgSave();
+        scheduleLiveRender();
       };
 
       const settingsPanel = document.querySelector('.container2');
-      const scheduleLive = (e) => {
-        if (e && e.target.closest && e.target.closest('#inputConfigBox')) return;
-        clearTimeout(liveTimer);
-        liveTimer = setTimeout(renderConfig, 120);
-      };
-      ['input', 'change', 'click'].forEach(ev => settingsPanel.addEventListener(ev, scheduleLive));
+      ['input', 'change'].forEach(ev => settingsPanel.addEventListener(ev, (e) => {
+        if (e.target && e.target.closest && e.target.closest('#inputConfigBox')) return;
+        scheduleLiveRender();
+        scheduleAwgSave();
+      }));
 
       getById('changeEndpoint').addEventListener('change', updateEndpointMode);
 
-      ['input', 'change', 'click'].forEach(ev => settingsPanel.addEventListener(ev, () => {
-        clearTimeout(awgSaveTimer);
-        awgSaveTimer = setTimeout(() => { saveAwgSettings(); refreshAwgValidation(); }, 150);
-      }));
       getById('resetAwgBtn').onclick = resetAwgSettings;
+      getById('randomCpsBtn').onclick = randomizeCps;
+      getById('cpsStyleBtn').addEventListener('click', () => toggleCpsPop('cpsStylePop'));
+      getById('cpsCountBtn').addEventListener('click', () => toggleCpsPop('cpsCountPop'));
+      document.addEventListener('click', (e) => { if (!e.target.closest('.cps-dd')) closeCpsPops(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeCpsPops(); });
+      getAllBySelector('[data-cps-style]').forEach(c => c.addEventListener('click', () => {
+        getById('cpsStyle').value = c.dataset.cpsStyle;
+        syncCpsChips();
+        closeCpsPops();
+        scheduleAwgSave();
+      }));
+      getAllBySelector('[data-cps-count]').forEach(c => c.addEventListener('click', () => {
+        getById('cpsCount').value = c.dataset.cpsCount;
+        syncCpsChips();
+        closeCpsPops();
+        scheduleAwgSave();
+      }));
+      getAllBySelector('.help-btn').forEach(b => b.addEventListener('click', () => {
+        const box = getById(b.dataset.help);
+        if (!box) return;
+        box.classList.toggle('hidden');
+        b.classList.toggle('active', !box.classList.contains('hidden'));
+      }));
 
       getAllBySelector('.pill-tab').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
 
@@ -2663,7 +2948,13 @@
 
       getById('clearInputBtn').onclick = () => {
         getById('inputConfig').value = '';
+        baseConfigText = '';
         baseIsImported = false;
+        importedEndpoint = '';
+        if (!getById('changeEndpoint').checked) {
+          getById('custom_endpoint').value = '';
+        }
+        clearOutputPanel();
       };
     });
   </script>
