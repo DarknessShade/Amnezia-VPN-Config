@@ -17,20 +17,21 @@
             box-sizing: border-box;
         }
 
+        /* Theme variables */
         body.light {
             --bg: #eef2f7;
             --bg-card: rgba(255, 255, 255, 0.85);
             --border: rgba(0, 0, 0, 0.08);
             --border-accent-pub: rgba(6, 182, 212, 0.32);
-            --border-accent-priv: rgba(139, 92, 246, 0.28);
+            --border-accent-priv: rgba(37, 99, 235, 0.28);
             --glow-pub: rgba(6, 182, 212, 0.08);
-            --glow-priv: rgba(139, 92, 246, 0.06);
+            --glow-priv: rgba(37, 99, 235, 0.06);
             --accent-pub: #0891b2;
-            --accent-priv: #7c3aed;
+            --accent-priv: #2563eb;
             --accent-pub-dim: rgba(6, 182, 212, 0.55);
-            --accent-priv-dim: rgba(139, 92, 246, 0.5);
+            --accent-priv-dim: rgba(37, 99, 235, 0.5);
             --dot-pub: #06b6d4;
-            --dot-priv: #8b5cf6;
+            --dot-priv: #3b82f6;
             --text-primary: #1e293b;
             --text-muted: #64748b;
             --text-key: #334155;
@@ -42,8 +43,8 @@
             --btn-ok-bg: rgba(22, 163, 74, 0.1);
             --btn-ok-border: rgba(22, 163, 74, 0.3);
             --btn-ok-text: #16a34a;
-            --gen-bg: linear-gradient(135deg, rgba(6, 182, 212, 0.1), rgba(139, 92, 246, 0.07));
-            --gen-bg-hover: linear-gradient(135deg, rgba(6, 182, 212, 0.18), rgba(139, 92, 246, 0.14));
+            --gen-bg: linear-gradient(135deg, rgba(6, 182, 212, 0.1), rgba(37, 99, 235, 0.07));
+            --gen-bg-hover: linear-gradient(135deg, rgba(6, 182, 212, 0.18), rgba(37, 99, 235, 0.14));
             --gen-border: rgba(6, 182, 212, 0.38);
             --gen-border-hover: rgba(6, 182, 212, 0.58);
             --gen-text: #0891b2;
@@ -53,11 +54,11 @@
             --status-text: #64748b;
             --status-dot: #16a34a;
             --shield-color: #0891b2;
-            --shield-bg: linear-gradient(135deg, rgba(6, 182, 212, 0.1), rgba(139, 92, 246, 0.07));
+            --shield-bg: linear-gradient(135deg, rgba(6, 182, 212, 0.1), rgba(37, 99, 235, 0.07));
             --shield-border: rgba(6, 182, 212, 0.22);
             --orb1: rgba(6, 182, 212, 0.06);
-            --orb2: rgba(139, 92, 246, 0.04);
-            --orb3: rgba(99, 102, 241, 0.04);
+            --orb2: rgba(37, 99, 235, 0.04);
+            --orb3: rgba(30, 64, 175, 0.04);
             --grid: rgba(6, 182, 212, 0.025);
             --toggle-track: #cbd5e1;
             --toggle-thumb: #ffffff;
@@ -69,16 +70,16 @@
             --bg: #060d1f;
             --bg-card: rgba(15, 23, 42, 0.72);
             --border: rgba(148, 163, 184, 0.1);
-            --border-accent-pub: rgba(56, 189, 248, 0.25);
-            --border-accent-priv: rgba(167, 139, 250, 0.25);
-            --glow-pub: rgba(56, 189, 248, 0.1);
-            --glow-priv: rgba(167, 139, 250, 0.1);
-            --accent-pub: #38bdf8;
-            --accent-priv: #a78bfa;
-            --accent-pub-dim: rgba(56, 189, 248, 0.6);
-            --accent-priv-dim: rgba(167, 139, 250, 0.6);
-            --dot-pub: #38bdf8;
-            --dot-priv: #a78bfa;
+            --border-accent-pub: rgba(34, 211, 238, 0.25);
+            --border-accent-priv: rgba(59, 130, 246, 0.25);
+            --glow-pub: rgba(34, 211, 238, 0.1);
+            --glow-priv: rgba(59, 130, 246, 0.1);
+            --accent-pub: #22d3ee;
+            --accent-priv: #3b82f6;
+            --accent-pub-dim: rgba(34, 211, 238, 0.6);
+            --accent-priv-dim: rgba(59, 130, 246, 0.6);
+            --dot-pub: #22d3ee;
+            --dot-priv: #3b82f6;
             --text-primary: #f1f5f9;
             --text-muted: rgba(148, 163, 184, 0.45);
             --text-key: #cbd5e1;
@@ -90,29 +91,30 @@
             --btn-ok-bg: rgba(34, 197, 94, 0.14);
             --btn-ok-border: rgba(34, 197, 94, 0.35);
             --btn-ok-text: #22c55e;
-            --gen-bg: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(139, 92, 246, 0.12));
-            --gen-bg-hover: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(139, 92, 246, 0.2));
-            --gen-border: rgba(56, 189, 248, 0.3);
-            --gen-border-hover: rgba(56, 189, 248, 0.5);
-            --gen-text: #38bdf8;
-            --gen-glow: rgba(56, 189, 248, 0.15);
+            --gen-bg: linear-gradient(135deg, rgba(34, 211, 238, 0.12), rgba(37, 99, 235, 0.12));
+            --gen-bg-hover: linear-gradient(135deg, rgba(34, 211, 238, 0.22), rgba(37, 99, 235, 0.2));
+            --gen-border: rgba(34, 211, 238, 0.3);
+            --gen-border-hover: rgba(34, 211, 238, 0.5);
+            --gen-text: #22d3ee;
+            --gen-glow: rgba(34, 211, 238, 0.15);
             --status-bg: rgba(15, 23, 42, 0.5);
             --status-border: rgba(148, 163, 184, 0.1);
             --status-text: rgba(148, 163, 184, 0.45);
             --status-dot: #22c55e;
-            --shield-color: #38bdf8;
-            --shield-bg: linear-gradient(135deg, rgba(56, 189, 248, 0.1), rgba(139, 92, 246, 0.1));
-            --shield-border: rgba(56, 189, 248, 0.2);
-            --orb1: rgba(56, 189, 248, 0.07);
-            --orb2: rgba(167, 139, 250, 0.055);
-            --orb3: rgba(99, 102, 241, 0.045);
-            --grid: rgba(56, 189, 248, 0.028);
+            --shield-color: #22d3ee;
+            --shield-bg: linear-gradient(135deg, rgba(34, 211, 238, 0.1), rgba(37, 99, 235, 0.1));
+            --shield-border: rgba(34, 211, 238, 0.2);
+            --orb1: rgba(34, 211, 238, 0.07);
+            --orb2: rgba(59, 130, 246, 0.055);
+            --orb3: rgba(30, 64, 175, 0.045);
+            --grid: rgba(34, 211, 238, 0.028);
             --toggle-track: #1e293b;
             --toggle-thumb: #0f172a;
             --toggle-icon: #64748b;
             --input-bg: rgba(15, 23, 42, 0.4);
         }
 
+        /* Base */
         body {
             background-color: var(--bg);
             color: var(--text-primary);
@@ -175,14 +177,14 @@
         }
 
         body.dark .main-title-primary {
-            background: linear-gradient(90deg, #38bdf8 0%, #a78bfa 100%);
+            background: linear-gradient(90deg, #22d3ee 0%, #3b82f6 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            filter: drop-shadow(0 2px 8px rgba(56, 189, 248, 0.35));
+            filter: drop-shadow(0 2px 8px rgba(34, 211, 238, 0.35));
         }
 
         body.light .main-title-primary {
-            background: linear-gradient(90deg, #0891b2 0%, #7c3aed 100%);
+            background: linear-gradient(90deg, #0891b2 0%, #2563eb 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             filter: drop-shadow(0 1px 4px rgba(6, 182, 212, 0.15));
@@ -202,7 +204,6 @@
 
         .rtl-text { direction: rtl; }
 
-        /* Alignment: Persian -> right, English -> left */
         body.lang-en .section-title,
         body.lang-en .settings-group-title,
         body.lang-en .input-label,
@@ -230,6 +231,7 @@
         body.lang-fa small { display: block; }
         body.lang-en small { display: block; }
 
+        /* Layout */
         .container-wrapper {
             position: relative;
             z-index: 1;
@@ -297,7 +299,7 @@
         .lang-text-btn:hover {
             background: var(--btn-bg-hover);
             color: var(--btn-text-hover);
-            box-shadow: 0 0 10px rgba(56, 189, 248, 0.1);
+            box-shadow: 0 0 10px rgba(34, 211, 238, 0.1);
         }
 
         .theme-toggle {
@@ -427,6 +429,7 @@
             gap: 6px;
         }
 
+        /* Buttons */
         button, .convert-btn {
             width: 100%;
             padding: 0.85rem 1rem;
@@ -554,7 +557,7 @@
             box-shadow: 0 0 10px var(--glow-pub);
         }
 
-        /* Cyber Radios */
+        /* Radios & toggles */
         .junk-options-row {
             display: flex;
             gap: 0.4rem;
@@ -633,7 +636,6 @@
             color: var(--text-muted);
         }
 
-        /* Cyber Checkbox */
         .modern-checkbox {
             display: flex;
             align-items: center;
@@ -647,7 +649,7 @@
         }
 
         .modern-checkbox:hover {
-            background: rgba(167, 139, 250, 0.12);
+            background: rgba(59, 130, 246, 0.12);
         }
 
         .modern-checkbox .checkbox {
@@ -656,7 +658,6 @@
             width: 100%;
         }
 
-        /* Toggle switch */
         .checkmark {
             width: 38px;
             height: 22px;
@@ -692,7 +693,7 @@
             background: #fff;
         }
 
-        /* Cyber Inputs styling */
+        /* Inputs */
         .custom-inputs {
             margin-top: 0.75rem;
             padding: 1rem;
@@ -748,7 +749,7 @@
             box-shadow: 0 0 10px var(--glow-priv);
         }
 
-        /* Clean IPs List panel style */
+        /* Endpoint list */
         .endpoint-list-box {
             max-height: 160px;
             overflow-y: auto;
@@ -797,10 +798,10 @@
 
         .endpoint-item.selected .endpoint-tick { opacity: 1; }
 
-        /* Output Textarea styled as mechanical terminal console - Expandable dynamically */
+        /* Output & import */
         .textarea1 {
             width: 100%;
-            height: 80px; /* Initially small as requested */
+            height: 80px;
             background: var(--input-bg);
             border: 1px solid var(--border);
             border-radius: 8px;
@@ -815,7 +816,7 @@
         }
 
         .textarea1.expanded {
-            height: 380px; /* Fully opened when config generated */
+            height: 380px;
         }
 
         .textarea1:focus {
@@ -824,7 +825,12 @@
             box-shadow: 0 0 10px var(--glow-pub);
         }
 
-        /* API Account panel custom matrix styling */
+        .input-config-box { margin-bottom: 1rem; }
+        .input-config { height: 90px; margin-bottom: 0.5rem; direction: ltr; text-align: left; }
+        .input-actions { display: flex; gap: 0.5rem; }
+        .input-actions button { flex: 1; }
+
+        /* Account info */
         .api-info-panel {
             padding: 0.75rem 1rem;
             background: var(--input-bg);
@@ -851,12 +857,12 @@
             word-break: break-all;
         }
 
-        /* Dynamic Footer with signature above social links & reduced margin-top */
+        /* Footer */
         .footer-container {
             display: flex;
             flex-direction: column;
             align-items: center;
-            margin-top: 0.25rem; /* Extremely close to the config box as requested */
+            margin-top: 0.25rem;
             justify-content: center;
             gap: 0.35rem;
         }
@@ -901,20 +907,19 @@
             margin-bottom: 0.1rem;
         }
 
-        /* Social icons size & invert filters for Dark/Light mode compatible with black Icons8 png */
         .social-icon {
             width: 22px;
             height: 22px;
             transition: filter 0.3s;
         }
         body.dark .social-icon {
-            filter: invert(1) brightness(2.5); /* Invert black Icons8 icons to white */
+            filter: invert(1) brightness(2.5);
         }
         body.light .social-icon {
-            filter: none; /* Keep Icons8 black black in light mode */
+            filter: none;
         }
 
-        /* Fixed bottom-left trigger button style */
+        /* Download modal */
         .cyber-download-trigger {
             position: fixed;
             bottom: 1.5rem;
@@ -941,7 +946,6 @@
             background: var(--btn-bg-hover);
         }
 
-        /* Cyber Modal Overlay */
         .cyber-modal-overlay {
             position: fixed;
             inset: 0;
@@ -960,7 +964,6 @@
             pointer-events: auto;
         }
         
-        /* Cyber Modal Card */
         .cyber-modal {
             background: var(--bg-card);
             border: 1px solid var(--border);
@@ -1014,7 +1017,6 @@
             gap: 0.85rem;
         }
         
-        /* Modal Link Items */
         .modal-link-item {
             display: flex;
             align-items: center;
@@ -1039,7 +1041,7 @@
             transition: filter 0.3s;
         }
         body.dark .modal-icon {
-            filter: invert(1) brightness(2.5); /* Invert black Icons8 icons to white */
+            filter: invert(1) brightness(2.5);
         }
         body.light .modal-icon {
             filter: none;
@@ -1063,6 +1065,127 @@
             .main-title-primary { font-size: 1.5rem; }
             .main-title-secondary { font-size: 0.75rem; letter-spacing: 3px; }
         }
+
+        /* OLED theme */
+        body.dark {
+            --bg: #000000;
+            --bg-card: rgba(4, 9, 20, 0.92);
+            --border: rgba(56, 110, 200, 0.16);
+            --border-accent-pub: rgba(34, 211, 238, 0.28);
+            --border-accent-priv: rgba(59, 110, 220, 0.34);
+            --glow-pub: rgba(34, 211, 238, 0.10);
+            --glow-priv: rgba(59, 110, 220, 0.12);
+            --accent-pub: #22d3ee;
+            --accent-priv: #5b9cff;
+            --accent-pub-dim: rgba(34, 211, 238, 0.6);
+            --accent-priv-dim: rgba(91, 156, 255, 0.55);
+            --text-muted: rgba(148, 170, 205, 0.55);
+            --btn-bg: rgba(30, 58, 138, 0.14);
+            --btn-bg-hover: rgba(30, 58, 138, 0.28);
+            --btn-border: rgba(56, 110, 200, 0.25);
+            --btn-text: #9db4d8;
+            --input-bg: rgba(2, 6, 16, 0.9);
+            --gen-bg: linear-gradient(135deg, rgba(34, 211, 238, 0.14), rgba(30, 58, 138, 0.28));
+            --gen-bg-hover: linear-gradient(135deg, rgba(34, 211, 238, 0.24), rgba(30, 58, 138, 0.4));
+            --gen-border: rgba(34, 211, 238, 0.4);
+            --gen-border-hover: rgba(34, 211, 238, 0.65);
+            --gen-text: #22d3ee;
+            --gen-glow: rgba(34, 211, 238, 0.2);
+            --orb1: rgba(34, 211, 238, 0.05);
+            --orb2: rgba(30, 64, 175, 0.10);
+            --orb3: rgba(30, 58, 138, 0.08);
+            --grid: rgba(34, 211, 238, 0.02);
+            --toggle-track: #0b1730;
+            --toggle-thumb: #22d3ee;
+            --danger: #f87171;
+        }
+        body.light { --danger: #dc2626; }
+        .endpoint-locked { opacity: 0.4; pointer-events: none; }
+
+        /* Icon & button fixes */
+        .btn-icon { width: 16px; height: 16px; flex-shrink: 0; }
+        button svg { flex-shrink: 0; }
+        button:focus-visible, .modern-input:focus-visible, .textarea1:focus-visible {
+            outline: 2px solid var(--accent-pub);
+            outline-offset: 2px;
+        }
+        .modern-secondary-btn { gap: 0.4rem; }
+        .modern-secondary-btn:hover { border-color: var(--border-accent-pub); }
+
+        /* Pill navbar */
+        .pill-nav {
+            display: flex;
+            gap: 4px;
+            width: max-content;
+            max-width: 100%;
+            margin: 0 auto 1.5rem;
+            padding: 5px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-accent-pub);
+            border-radius: 999px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 18px var(--glow-pub);
+            position: relative;
+            z-index: 3;
+        }
+        .pill-tab {
+            width: auto;
+            padding: 0.55rem 1.35rem;
+            border-radius: 999px;
+            background: transparent;
+            border: 1px solid transparent;
+            color: var(--btn-text);
+            font-size: 0.85rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+        .pill-tab:hover { background: var(--btn-bg-hover); color: var(--btn-text-hover); border-color: transparent; }
+        .pill-tab.active {
+            background: var(--gen-bg);
+            color: var(--gen-text);
+            border-color: var(--gen-border);
+            box-shadow: 0 0 14px var(--gen-glow);
+        }
+        @media (max-width: 768px) { .pill-tab { padding: 0.5rem 1rem; font-size: 0.8rem; } }
+
+        /* Converter tab theme */
+        body.dark.tab-conv {
+            --accent-pub: #fb923c;
+            --accent-pub-dim: rgba(251, 146, 60, 0.6);
+            --border-accent-pub: rgba(251, 146, 60, 0.3);
+            --glow-pub: rgba(251, 146, 60, 0.10);
+            --gen-bg: linear-gradient(135deg, rgba(251, 146, 60, 0.16), rgba(154, 52, 18, 0.28));
+            --gen-bg-hover: linear-gradient(135deg, rgba(251, 146, 60, 0.26), rgba(154, 52, 18, 0.4));
+            --gen-border: rgba(251, 146, 60, 0.45);
+            --gen-border-hover: rgba(251, 146, 60, 0.7);
+            --gen-text: #fb923c;
+            --gen-glow: rgba(251, 146, 60, 0.22);
+            --orb1: rgba(251, 146, 60, 0.05);
+            --grid: rgba(251, 146, 60, 0.02);
+            --toggle-thumb: #fb923c;
+        }
+        body.light.tab-conv {
+            --accent-pub: #ea580c;
+            --accent-pub-dim: rgba(234, 88, 12, 0.55);
+            --border-accent-pub: rgba(234, 88, 12, 0.32);
+            --glow-pub: rgba(234, 88, 12, 0.08);
+            --gen-bg: linear-gradient(135deg, rgba(234, 88, 12, 0.12), rgba(154, 52, 18, 0.07));
+            --gen-bg-hover: linear-gradient(135deg, rgba(234, 88, 12, 0.2), rgba(154, 52, 18, 0.14));
+            --gen-border: rgba(234, 88, 12, 0.4);
+            --gen-border-hover: rgba(234, 88, 12, 0.6);
+            --gen-text: #ea580c;
+            --gen-glow: rgba(234, 88, 12, 0.16);
+            --orb1: rgba(234, 88, 12, 0.06);
+            --grid: rgba(234, 88, 12, 0.025);
+        }
+        body.dark.tab-conv .main-title-primary {
+            background-image: linear-gradient(90deg, #fb923c 0%, #f59e0b 100%);
+            filter: drop-shadow(0 2px 8px rgba(251, 146, 60, 0.35));
+        }
+        body.light.tab-conv .main-title-primary {
+            background-image: linear-gradient(90deg, #ea580c 0%, #d97706 100%);
+            filter: drop-shadow(0 1px 4px rgba(234, 88, 12, 0.15));
+        }
     </style>
 </head>
 <body class="lang-fa dark">
@@ -1073,7 +1196,7 @@
     <div class="orb orb-3"></div>
 
     <div class="wrapper">
-      <!-- Absolute Corner Controls -->
+      <!-- Top controls -->
       <div class="lang-switcher-text">
           <button id="lang-toggle-btn" class="lang-text-btn" onclick="toggleLanguage()">En</button>
       </div>
@@ -1099,7 +1222,7 @@
           </button>
       </div>
 
-      <!-- Main Header Title -->
+      <!-- Header -->
       <div class="header">
           <div class="main-title-group">
               <h1 class="main-title-primary">AMNEZIA VPN</h1>
@@ -1107,23 +1230,46 @@
           </div>
       </div>
       
+      <!-- Navigation -->
+      <nav class="pill-nav" id="pillNav">
+          <button type="button" class="pill-tab active" data-tab="gen"><svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><span data-i18n="nav_generate">ساخت کانفیگ</span></button>
+          <button type="button" class="pill-tab" data-tab="conv"><svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg><span data-i18n="nav_convert">کانورتور</span></button>
+      </nav>
+
       <div class="container-columns">
-          <!-- Right Column: Settings Container (Inputs & Customization) -->
+          <!-- Settings panel -->
           <div class="container2 active-accent">
               <div class="corner-accent corner-top-left"></div>
               <div class="corner-accent corner-bottom-right"></div>
 
               <div class="section-title" data-i18n="advanced_settings">تنظیمات پیشرفته AmneziaWG</div>
 
-              <!-- Custom Endpoint Selection & MTU Layout -->
+              <div class="input-config-box hidden" id="inputConfigBox">
+                  <div class="input-label" data-i18n="input_config_label" style="margin-bottom: 0.4rem;">کانفیگ ورودی (WireGuard / WARP)</div>
+                  <textarea id="inputConfig" class="textarea1 input-config" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"
+                            data-i18n-placeholder="input_config_placeholder"
+                            placeholder="کانفیگ خودت رو اینجا paste کن..."></textarea>
+                  <div class="input-actions">
+                      <button type="button" id="importBtn" class="modern-secondary-btn"><svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg><span data-i18n="import_file">ایمپورت فایل کانفیگ</span></button>
+                      <button type="button" id="clearInputBtn" class="modern-secondary-btn"><svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg><span data-i18n="clear_input">پاک کردن</span></button>
+                  </div>
+                  <input type="file" id="importFile" accept=".conf,.txt" class="hidden">
+              </div>
+
               <div class="custom-inputs" style="margin-bottom: 1.25rem;">
-                  <!-- Endpoint List Box populated dynamically with selection ticks -->
+                  <label class="modern-checkbox hidden" id="changeEndpointLabel">
+                      <div class="checkbox">
+                          <input type="checkbox" id="changeEndpoint" class="hidden"/>
+                          <span class="checkmark"></span>
+                          <span class="option-label" style="margin-right: 8px; margin-left: 8px;" data-i18n="change_endpoint">تغییر Endpoint کانفیگ</span>
+                      </div>
+                  </label>
                   <div id="endpoint_list_box" class="endpoint-list-box">
                       <div id="loading_ips_msg" style="padding: 1rem; text-align: center; color: var(--text-muted); font-size: 0.8rem;" data-i18n="loading_ips">در حال دریافت ای پی ها ...</div>
                   </div>
 
                   <div style="display: flex; gap: 0.75rem;">
-                      <div style="flex: 2; display: flex; flex-direction: column; gap: 0.25rem;">
+                      <div id="endpointCol" style="flex: 2; display: flex; flex-direction: column; gap: 0.25rem;">
                           <label class="input-label" style="font-size: 0.75rem;">Endpoint</label>
                           <input id="custom_endpoint" class="modern-input" style="text-align: left;" placeholder="engage.cloudflareclient.com:2408">
                       </div>
@@ -1140,7 +1286,6 @@
                     تنظیمات پکت‌ها (Junk Packets)
                   </div>
 
-                  <!-- Three Radio Options Aligned in One Row -->
                   <div class="junk-options-row">
                       <label>
                         <div class="checkbox modern-radio">
@@ -1176,7 +1321,6 @@
                       </label>
                   </div>
 
-                  <!-- Amnezia 1.5 Toggle -->
                   <label class="modern-checkbox" id="amnezia15-toggle-label">
                       <div class="checkbox">
                           <input type="checkbox" id="enableAmnezia15" class="hidden" checked/>
@@ -1185,7 +1329,6 @@
                       </div>
                   </label>
               
-                  <!-- Custom Junk Packet Inputs (Horizontal Flex Row) -->
                   <div id="standard-junk-inputs" class="custom-inputs hidden">
                       <div class="custom-inputs-row">
                           <div class="input-group">
@@ -1202,11 +1345,10 @@
                           </div>
                       </div>
                       <button class="randombtn modern-secondary-btn" id="randomJunkBtn" style="width: 100%;">
-                          <span data-i18n="generate_random">تولید مقادیر تصادفی</span>
+                          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg><span data-i18n="generate_random">تولید مقادیر تصادفی</span>
                       </button>
                   </div>
 
-                  <!-- Amnezia 1.5 I1-I5 Inputs -->
                   <div id="amnezia15-inputs" class="custom-inputs amnezia15-inputs-panel">
                       <div class="settings-group-title amnezia15-group-title" data-i18n="amnezia_params">پارامترهای آمینزیا نسخه 1.5</div>
                       <small class="amnezia15-doc" style="display: block; margin-bottom: 0.5rem; color: var(--text-muted); font-size: 0.7rem;">
@@ -1241,7 +1383,6 @@
                       </div>
                   </div>
 
-                  <!-- Amnezia 3.0 -->
                   <label class="modern-checkbox" id="amnezia3-toggle-label">
                       <div class="checkbox">
                           <input type="checkbox" id="enableAmnezia3" class="hidden"/>
@@ -1279,11 +1420,10 @@
                           </div>
                       </div>
                       <button type="button" class="randombtn modern-secondary-btn" id="randomAwg3Btn" style="width: 100%;">
-                          <span data-i18n="generate_random">تولید مقادیر تصادفی</span>
+                          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg><span data-i18n="generate_random">تولید مقادیر تصادفی</span>
                       </button>
                   </div>
 
-                  <!-- Amnezia 3.1 -->
                   <label class="modern-checkbox" id="amnezia31-toggle-label">
                       <div class="checkbox">
                           <input type="checkbox" id="enableAmnezia31" class="hidden"/>
@@ -1310,14 +1450,13 @@
               </div>
           </div>
 
-          <!-- Left Column: Action & Output Container -->
+          <!-- Output panel -->
           <div class="container active-accent">
               <div class="corner-accent corner-top-left"></div>
               <div class="corner-accent corner-bottom-right"></div>
 
               <div class="section-title" data-i18n="section_configuration">ساخت و خروجی کانفیگ</div>
 
-              <!-- Single Trigger Button -->
               <button id="main_gen_btn" onclick="generateConfig()" class="convert-btn generate-btn" disabled>
                   <span class="refresh-icon">
                       <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1331,14 +1470,12 @@
               <textarea id="yamlOutput" class="textarea1" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"
                           placeholder="کانفیگ ساخته شده اینجا نمایش داده می‌شود..." data-i18n-placeholder="converted_placeholder" readonly></textarea>
 
-              <!-- API Account Information Section (Forced Left Aligned & LTR English) -->
               <div id="account_info_container" class="api-info-panel hidden">
                   <div class="api-info-title">Account Details (WARP API)</div>
                   <div id="account_details_list"></div>
               </div>
 
               <div class="button-container">
-                  <!-- Icon Only Download Button -->
                   <button class="download-btn hidden" id="downloadBtn" title="Download (.conf)">
                       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                           <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
@@ -1346,7 +1483,6 @@
                           <line x1="12" y1="15" x2="12" y2="3"></line>
                       </svg>
                   </button>
-                  <!-- Icon Only Copy Button -->
                   <button class="download-btn hidden" id="copyBtn" title="Copy To Clipboard">
                       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                           <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
@@ -1359,9 +1495,8 @@
     </div>
   </div>
 
-  <!-- Bottom-Left Download Trigger Button -->
+  <!-- Download modal -->
   <button class="cyber-download-trigger" id="downloadTriggerBtn" onclick="toggleDownloadPopup()" title="Download Amnezia VPN">
-      <!-- Sleek Download SVG -->
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
           <polyline points="7 10 12 15 17 10"></polyline>
@@ -1369,7 +1504,6 @@
       </svg>
   </button>
 
-  <!-- Cyber Download Popup Modal Overlay -->
   <div class="cyber-modal-overlay" id="downloadModal" onclick="closeDownloadPopupOutside(event)">
       <div class="cyber-modal">
           <div class="corner-accent corner-top-left"></div>
@@ -1399,14 +1533,13 @@
       </div>
   </div>
 
+  <!-- Footer -->
   <div class="footer-container">
     <div class="credit-text">ÐΛɌ₭ᑎΞ𐒡𐒡🗽𓄂𓆃</div>
     <div class="social-links">
-        <!-- Telegram channel link -->
         <a href="https://t.me/ConfigWireguard" target="_blank" class="donation-btn" title="Telegram Channel">
             <img src="https://img.icons8.com/?size=100&id=efFfwotdkiU5&format=png&color=000000" class="social-icon" alt="Telegram">
         </a>
-        <!-- Github link -->
         <a href="https://github.com/DarknessShade/Amnezia-VPN-Config" target="_blank" class="donation-btn" title="GitHub Repository">
             <img src="https://img.icons8.com/?size=100&id=5mIvDYZUWDCF&format=png&color=000000" class="social-icon" alt="GitHub">
         </a>
@@ -1414,7 +1547,7 @@
   </div>
 
   <script>
-    // ── Javascript Logic ─────────────────────────────────────── */
+    // Constants
     const AMNEZIA_KEYS = ['jc', 'jmin', 'jmax', 's1', 's2', 'h1', 'h2', 'h3', 'h4'];
     const AMNEZIA15_KEYS = ['i1', 'i2', 'i3', 'i4', 'i5'];
     const AMNEZIA15_SETS = {
@@ -1460,7 +1593,17 @@
         config_copied: "کانفیگ کپی شد!",
         nothing_to_copy: "چیزی برای کپی کردن وجود ندارد.",
         select_ip_placeholder: "-- انتخاب آی‌پی تمیز کلودفلر --",
-        loading_ips: "در حال دریافت ای پی ها..."
+        loading_ips: "در حال دریافت ای پی ها...",
+        input_config_label: "کانفیگ ورودی (WireGuard / WARP)",
+        input_config_placeholder: "کانفیگ خودت رو اینجا paste کن...",
+        import_file: "ایمپورت فایل کانفیگ",
+        clear_input: "پاک کردن",
+        invalid_config: "کانفیگ نامعتبر است (PrivateKey یا PublicKey پیدا نشد)",
+        imported_ok: "کانفیگ دریافت و تبدیل شد!",
+        nav_generate: "ساخت کانفیگ",
+        nav_convert: "کانورتور",
+        convert_btn: "تبدیل کانفیگ",
+        change_endpoint: "تغییر Endpoint کانفیگ"
       },
       en: {
         section_configuration: "Generate & Output",
@@ -1482,12 +1625,32 @@
         config_copied: "Configuration copied!",
         nothing_to_copy: "Nothing to copy!",
         select_ip_placeholder: "-- Select Clean Cloudflare IP --",
-        loading_ips: "Fetching clean IPs..."
+        loading_ips: "Fetching clean IPs...",
+        input_config_label: "Input Config (WireGuard / WARP)",
+        input_config_placeholder: "Paste your config here...",
+        import_file: "Import Config File",
+        clear_input: "Clear",
+        invalid_config: "Invalid config (PrivateKey or PublicKey not found)",
+        imported_ok: "Config imported & converted!",
+        nav_generate: "Generate",
+        nav_convert: "Converter",
+        convert_btn: "Convert Config",
+        change_endpoint: "Change config endpoint"
       }
     };
 
+    // State
     let proxyList = [];
     let currentLang = localStorage.getItem("lang") || "fa";
+
+    let baseConfigText = '';
+    let baseIsImported = false;
+    let importTimer;
+    let liveTimer;
+    let baseAccountInfo = null;
+    let importedEndpoint = '';
+    let currentTab = 'gen';
+    const tabStore = {};
 
     const getById = (id) => document.getElementById(id);
     const getBySelector = (selector) => document.querySelector(selector);
@@ -1499,7 +1662,7 @@
       copyBtn: getById('copyBtn')
     };
 
-    // Modal Control functions
+    // UI helpers
     function toggleDownloadPopup() {
       const modal = getById('downloadModal');
       modal.classList.toggle('open');
@@ -1512,7 +1675,6 @@
       }
     }
 
-    // Futuristic Cyberpunk Toast Notifications
     function showNotification(message, type = 'success') {
       document.querySelectorAll('.notification').forEach(el => el.remove());
 
@@ -1527,7 +1689,6 @@
       
       const isDark = document.body.classList.contains('dark');
       
-      // Cyberpunk glowing configurations for toasts
       const styleConfig = {
         success: {
           bg: isDark ? 'rgba(6, 78, 59, 0.85)' : 'rgba(209, 250, 229, 0.95)',
@@ -1589,7 +1750,7 @@
 
     const getRandomInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
 
-      // Dynamic fetching of IP.txt
+      // Endpoint IP list
       async function fetchEndpointIPs() {
         const genBtn = getById('main_gen_btn');
         if (genBtn) genBtn.disabled = true;
@@ -1644,7 +1805,6 @@
         }
       } 
 
-    // Creates interactive items with selection ticks
     function populateIPBox(ips) {
       const listContainer = getById('endpoint_list_box');
       listContainer.innerHTML = '';
@@ -1654,7 +1814,7 @@
         item.className = 'endpoint-item';
         item.setAttribute('data-ip', ip);
         
-        if (index === 0) {
+        if (index === 0 && !baseIsImported) {
             item.classList.add('selected');
             getById('custom_endpoint').value = ip;
         }
@@ -1682,7 +1842,7 @@
       if (genBtn) genBtn.disabled = false;
     }
 
-    // Generates date and hour formatted file name
+    // Config generation
     function generateFormattedFileName() {
         const now = new Date();
         const year = now.getFullYear();
@@ -1694,7 +1854,6 @@
         return `Configwireguard${year}-${month}-${day}_${hours}-${minutes}.conf`;
     }
 
-    // Multi-API Fetching Logic with Rotation and Fallback (4 endpoints)
     async function fetchFromAPIs() {
       const endpoints = [
         'https://warp.configwireguard.workers.dev/',
@@ -1734,69 +1893,113 @@
       throw new Error('All API endpoints failed.');
     }
 
+    function renderAccountInfo(info) {
+      baseAccountInfo = info || null;
+      const box = getById('account_info_container');
+      if (!info) { box.classList.add('hidden'); return; }
+      const createDate = info.created ? new Date(info.created).toLocaleString('en-US') : '-';
+      getById('account_details_list').innerHTML = `
+          <div class="api-info-row"><strong>Account ID:</strong> <span style="font-family: monospace;">${info.account_id || '-'}</span></div>
+          <div class="api-info-row"><strong>Device ID:</strong> <span style="font-family: monospace;">${info.device_id || '-'}</span></div>
+          <div class="api-info-row"><strong>Type:</strong> ${info.account_type || '-'}</div>
+          <div class="api-info-row"><strong>License:</strong> <span style="font-family: monospace;">${info.license || '-'}</span></div>
+          <div class="api-info-row"><strong>Created:</strong> ${createDate}</div>
+      `;
+      box.classList.remove('hidden');
+    }
+
+    function renderConfig() {
+      if (!baseConfigText) return false;
+      try {
+        const wg = parseWGConfig(baseConfigText);
+        if (!wg.peers.length) throw new Error('No peer');
+
+        wg.interface.amneziaOptions = {};
+        wg.peers.forEach(p => { p.amneziaOptions = {}; });
+        if (!wg.peers[0].allowedips) wg.peers[0].allowedips = '0.0.0.0/0, ::/0';
+
+        const ep = getById('custom_endpoint').value.trim();
+        const change = currentTab !== 'conv' || getById('changeEndpoint').checked;
+        if (ep && (change || !wg.peers[0].endpoint)) wg.peers[0].endpoint = ep;
+
+        const proxy = convertToProxy(wg, 'WARP_AmneziaWG');
+        proxy.mtu = parseInt(getById('custom_mtu').value) || 1280;
+
+        const out = generateSingleAWGConfig(proxy);
+        elements.yamlOutput.value = out;
+        elements.yamlOutput.classList.add('expanded');
+        showButtons();
+        elements.downloadBtn.onclick = () => downloadYAML(elements.yamlOutput.value, generateFormattedFileName());
+        elements.copyBtn.onclick = () => copyToClipboard(elements.yamlOutput.value);
+        return true;
+      } catch (e) {
+        console.error(e);
+        showNotification(LANG_PACKS[currentLang]['invalid_config'], 'error');
+        return false;
+      }
+    }
+
+    function applyInputConfig(text) {
+      text = (text || '').trim();
+      if (!text) return false;
+
+      let wg = null;
+      try { wg = parseWGConfig(text); } catch (e) {}
+
+      if (!wg || !wg.interface.privatekey || !wg.peers.length || !wg.peers[0].publickey) {
+        showNotification(LANG_PACKS[currentLang]['invalid_config'], 'error');
+        return false;
+      }
+
+      baseConfigText = text;
+      baseIsImported = true;
+
+      importedEndpoint = wg.peers[0].endpoint || '';
+      if (importedEndpoint && !getById('changeEndpoint').checked) {
+        getById('custom_endpoint').value = importedEndpoint;
+        getAllBySelector('.endpoint-item').forEach(el => el.classList.remove('selected'));
+      } else if (importedEndpoint && !getById('custom_endpoint').value.trim()) {
+        getById('custom_endpoint').value = importedEndpoint;
+      }
+      if (wg.interface.mtu) {
+        getById('custom_mtu').value = parseInt(wg.interface.mtu) || '';
+      }
+
+      renderAccountInfo(null);
+      const ok = renderConfig();
+      if (ok) showNotification(LANG_PACKS[currentLang]['imported_ok'], 'success');
+      return ok;
+    }
+
     async function generateConfig() {
       const genBtn = getById('main_gen_btn');
       const genTextSpan = getById('gen_btn_inner_text');
       const refreshIconContainer = genBtn.querySelector('.refresh-icon');
+      const inputText = currentTab === 'conv' ? getById('inputConfig').value.trim() : '';
+      if (currentTab === 'conv' && !inputText) {
+        showNotification(LANG_PACKS[currentLang]['invalid_config'], 'error');
+        return;
+      }
       
       try {
         genBtn.classList.add('generating');
         genBtn.disabled = true;
         
-        // Swap the standard spinning icon with custom pulse ring loader
         refreshIconContainer.innerHTML = `<span class="cyber-spinner"></span>`;
         genTextSpan.textContent = currentLang === 'fa' ? 'در حال ساخت کانفیگ...' : 'Generating Config...';
-        
-        showNotification(LANG_PACKS[currentLang]['fetching_warp'], 'info');
-        
-        const { parsedJson, configText } = await fetchFromAPIs();
-        const wgConfig = parseWGConfig(configText);
-        
-        const customEndpoint = getById('custom_endpoint').value.trim();
-        let customMtu = getById('custom_mtu').value.trim();
 
-        if (customEndpoint && wgConfig.peers.length > 0) {
-            wgConfig.peers[0].endpoint = customEndpoint;
-        }
-
-        const proxy = convertToProxy(wgConfig, "WARP_AmneziaWG");
-        
-        if (!customMtu) {
-            proxy.mtu = 1280;
+        if (inputText) {
+          applyInputConfig(inputText);
         } else {
-            proxy.mtu = parseInt(customMtu) || 1280;
+          showNotification(LANG_PACKS[currentLang]['fetching_warp'], 'info');
+          const { parsedJson, configText } = await fetchFromAPIs();
+          baseConfigText = configText;
+          baseIsImported = false;
+          renderAccountInfo(parsedJson && parsedJson.account_info ? parsedJson.account_info : null);
+          if (renderConfig()) {
+            showNotification(LANG_PACKS[currentLang]['warp_fetched'], 'success');
+          }
         }
-
-        const awgConfig = generateSingleAWGConfig(proxy);
-        
-        elements.yamlOutput.value = awgConfig;
-        
-        // Expand console output on successful completion dynamically
-        elements.yamlOutput.classList.add('expanded');
-        
-        showButtons();
-        
-        const formattedFileName = generateFormattedFileName();
-        elements.downloadBtn.onclick = () => downloadYAML(awgConfig, formattedFileName);
-        elements.copyBtn.onclick = () => copyToClipboard(elements.yamlOutput.value);
-        
-        if (parsedJson && parsedJson.account_info) {
-            const info = parsedJson.account_info;
-            const createDate = info.created ? new Date(info.created).toLocaleString('en-US') : '-';
-            
-            getById('account_details_list').innerHTML = `
-                <div class="api-info-row"><strong>Account ID:</strong> <span style="font-family: monospace;">${info.account_id || '-'}</span></div>
-                <div class="api-info-row"><strong>Device ID:</strong> <span style="font-family: monospace;">${info.device_id || '-'}</span></div>
-                <div class="api-info-row"><strong>Type:</strong> ${info.account_type || '-'}</div>
-                <div class="api-info-row"><strong>License:</strong> <span style="font-family: monospace;">${info.license || '-'}</span></div>
-                <div class="api-info-row"><strong>Created:</strong> ${createDate}</div>
-            `;
-            getById('account_info_container').classList.remove('hidden');
-        } else {
-            getById('account_info_container').classList.add('hidden');
-        }
-
-        showNotification(LANG_PACKS[currentLang]['warp_fetched'], 'success');
       } catch (error) {
         console.error(error);
         showNotification(
@@ -1819,6 +2022,7 @@
       }
     }
 
+    // Config parsing & output
     function generateAmneziaDefaults() {
       const selectedOption = getBySelector('input[name="junk"]:checked')?.id;
       
@@ -2031,6 +2235,7 @@
       return configLines.join('\n');
     }
 
+    // Export
     function downloadYAML(content, fileName) {
       const blob = new Blob([content], { type: 'text/yaml; charset=utf-8' });
       const url = URL.createObjectURL(blob);
@@ -2062,6 +2267,58 @@
       elements.copyBtn.classList.remove('hidden');
     }
 
+    // Tabs & language
+    function updateEndpointMode() {
+      const conv = currentTab === 'conv';
+      getById('changeEndpointLabel').classList.toggle('hidden', !conv);
+      const change = !conv || getById('changeEndpoint').checked;
+      getById('endpoint_list_box').classList.toggle('hidden', !change);
+      getById('endpointCol').classList.toggle('endpoint-locked', !change);
+      getById('custom_endpoint').readOnly = !change;
+      if (!change && importedEndpoint) {
+        getById('custom_endpoint').value = importedEndpoint;
+        getAllBySelector('.endpoint-item').forEach(el => el.classList.remove('selected'));
+      }
+    }
+
+    function switchTab(tab) {
+      if (tab === currentTab) return;
+      tabStore[currentTab] = {
+        text: baseConfigText, imp: baseIsImported, info: baseAccountInfo,
+        ep: getById('custom_endpoint').value, mtu: getById('custom_mtu').value
+      };
+      currentTab = tab;
+      document.body.classList.toggle('tab-conv', tab === 'conv');
+      getAllBySelector('.pill-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      getById('inputConfigBox').classList.toggle('hidden', tab !== 'conv');
+
+      const genBtn = getById('main_gen_btn');
+      const label = getById('gen_btn_inner_text');
+      const key = tab === 'conv' ? 'convert_btn' : 'fetch_warp';
+      label.setAttribute('data-i18n', key);
+      label.textContent = LANG_PACKS[currentLang][key];
+      if (tab === 'conv') genBtn.disabled = false;
+
+      const st = tabStore[tab] || {};
+      baseConfigText = st.text || '';
+      baseIsImported = !!st.imp;
+      if (st.ep !== undefined) {
+        getById('custom_endpoint').value = st.ep;
+        getById('custom_mtu').value = st.mtu;
+        getAllBySelector('.endpoint-item').forEach(el => el.classList.toggle('selected', el.dataset.ip === st.ep));
+      }
+      updateEndpointMode();
+      renderAccountInfo(st.info || null);
+      if (baseConfigText) {
+        renderConfig();
+      } else {
+        elements.yamlOutput.value = '';
+        elements.yamlOutput.classList.remove('expanded');
+        elements.downloadBtn.classList.add('hidden');
+        elements.copyBtn.classList.add('hidden');
+      }
+    }
+
     function toggleLanguage() {
         const nextLang = currentLang === 'fa' ? 'en' : 'fa';
         switchLanguage(nextLang);
@@ -2080,6 +2337,7 @@
       fetchEndpointIPs();
     }
 
+    // Settings UI
     function setupJunkOptionsTrigger() {
         const radios = getAllBySelector('input[name="junk"]');
         radios.forEach(radio => {
@@ -2130,7 +2388,7 @@
     }
 
     function translatePage(lang) {
-      document.body.className = `lang-${lang} ` + (document.body.classList.contains('light') ? 'light' : 'dark');
+      document.body.className = `lang-${lang} ` + (document.body.classList.contains('light') ? 'light' : 'dark') + (currentTab === 'conv' ? ' tab-conv' : '');
       const dict = LANG_PACKS[lang];
       
       getAllBySelector("[data-i18n]").forEach(element => {
@@ -2144,6 +2402,7 @@
       });
     }
 
+    // Init
     document.getElementById('themeToggle').addEventListener('click', () => {
       document.body.classList.toggle('light');
       document.body.classList.toggle('dark');
@@ -2177,6 +2436,41 @@
         getById('jc1').value = jc;
         getById('jmin1').value = jmin;
         getById('jmax1').value = jmax;
+      };
+
+      const settingsPanel = document.querySelector('.container2');
+      const scheduleLive = (e) => {
+        if (e && e.target.closest && e.target.closest('#inputConfigBox')) return;
+        clearTimeout(liveTimer);
+        liveTimer = setTimeout(renderConfig, 120);
+      };
+      ['input', 'change', 'click'].forEach(ev => settingsPanel.addEventListener(ev, scheduleLive));
+
+      getById('changeEndpoint').addEventListener('change', updateEndpointMode);
+
+      getAllBySelector('.pill-tab').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+
+      getById('inputConfig').addEventListener('input', (e) => {
+        clearTimeout(importTimer);
+        importTimer = setTimeout(() => applyInputConfig(e.target.value), 400);
+      });
+
+      getById('importBtn').onclick = () => getById('importFile').click();
+      getById('importFile').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          getById('inputConfig').value = reader.result;
+          applyInputConfig(reader.result);
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      getById('clearInputBtn').onclick = () => {
+        getById('inputConfig').value = '';
+        baseIsImported = false;
       };
     });
   </script>
